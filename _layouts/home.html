@@ -2,5 +2,36 @@
 layout: default
 hide_title: true
 ---
-<section class="hero"><div class="hero-copy"><p class="eyebrow">An atlas of improbable adventures</p><h1><span>A Magnificent, Catastrophic, and Entirely Voluntary</span><strong>Voyage West</strong></h1><div class="hero-rule" aria-hidden="true">✦</div><div class="hero-intro">{{ content }}</div><a class="cta" href="{{ '/campaign/' | relative_url }}">Embark on the voyage <span aria-hidden="true">→</span></a></div></section>
-<section class="atlas"><p class="eyebrow">Chart your course</p><h2>The Voyager's Atlas</h2><div class="atlas-grid">{% for section in site.data.sections %}{% assign section_url = section.key | prepend: '/' | append: '/' %}<a class="atlas-card" href="{{ section_url | relative_url }}"><img class="card-art" src="{{ section.image | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy"><div class="card-copy"><h3>{{ section.title | escape }}</h3><p>{{ section.description | escape }}</p><span class="atlas-arrow" aria-hidden="true">→</span></div></a>{% endfor %}</div></section>
+{% assign hero_file = site.static_files | where: "path", page.hero_image | first %}
+<section class="poster-hero">
+  <div class="poster-title">
+    <p class="eyebrow">A Daggerheart Campaign</p>
+    <div class="poster-ornament" aria-hidden="true"><img src="{{ '/assets/images/compass.svg' | relative_url }}" alt="" width="48" height="48"></div>
+    <h1><span>{{ page.title_prefix | escape }}</span><strong>{{ page.title_main | escape }}</strong></h1>
+    <a class="cta" href="{{ '/campaign/' | relative_url }}">Explore the campaign <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="poster-scene">
+    <img src="{{ hero_file.path | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="{% if hero_file %}{{ page.hero_alt | escape }}{% else %}Decorative nautical chart{% endif %}" fetchpriority="high" width="1600" height="800">
+  </div>
+</section>
+<section class="poster-overview">
+  <div class="poster-prose">{{ content }}</div>
+  <aside class="poster-highlights" aria-label="Campaign essentials">
+    {% for highlight in page.highlights %}
+      <section class="highlight"><h2>{{ highlight.title | escape }}</h2><p>{{ highlight.text | escape }}</p></section>
+    {% endfor %}
+  </aside>
+</section>
+<section class="atlas">
+  <div class="section-heading"><h2>Campaign Resources</h2></div>
+  <div class="atlas-grid">
+    {% for section in site.data.sections %}
+      {% assign section_url = section.key | prepend: '/' | append: '/' %}
+      {% assign section_art = site.static_files | where: "path", section.image | first %}
+      <a class="atlas-card" href="{{ section_url | relative_url }}">
+        <img class="card-art" src="{{ section_art.path | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy" width="720" height="960">
+        <div class="card-copy"><h3>{{ section.title | escape }}</h3><p>{{ section.description | escape }}</p><span class="atlas-arrow" aria-hidden="true">→</span></div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
