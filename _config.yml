@@ -34,3 +34,5 @@ exclude:
   - Gemfile.lock
   - vendor
   - script
+
+  - voyage-west-artwork.zip
