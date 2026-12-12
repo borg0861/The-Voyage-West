@@ -1,24 +1,24 @@
 - key: campaign
   title: Campaign
-  symbol: "✦"
-  description: The grand undertaking and the world beyond the horizon.
+  image: /assets/images/sections/campaign.webp
+  description: The campaign frame, its premise, themes, and the promise of the Western Ocean.
 - key: locations
   title: Locations
-  symbol: "◎"
-  description: Curious islands, improbable kingdoms, and uncharted waters.
+  image: /assets/images/sections/locations.webp
+  description: Islands, settlements, strange civilizations, and improbable geography.
 - key: characters
   title: Characters
-  symbol: "♜"
-  description: Remarkable individuals and thoroughly dubious acquaintances.
+  image: /assets/images/sections/characters.webp
+  description: Player characters, notable inhabitants, allies, rivals, and crews.
 - key: adventures
   title: Adventures
-  symbol: "⚓"
-  description: Opportunities for glory, fortune, and spectacular misadventure.
+  image: /assets/images/sections/adventures.webp
+  description: Expeditions, encounters, and discoveries across the Western Ocean.
 - key: sessions
   title: Session Logs
-  symbol: "✎"
-  description: An account of what actually happened, more or less.
+  image: /assets/images/sections/sessions.webp
+  description: The crew's travels, discoveries, and exploits as recorded during play.
 - key: rules
   title: Rules
-  symbol: "◇"
-  description: The practicalities of surviving an impractical voyage.
+  image: /assets/images/sections/rules.webp
+  description: Campaign-specific Daggerheart rules, reference material, and tools.
