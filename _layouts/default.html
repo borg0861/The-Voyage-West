@@ -18,9 +18,15 @@
 <button class="theme-toggle" type="button" hidden aria-label="Switch color theme">Theme</button>
 </div></header>
 <main id="main">
-{% unless page.hide_title %}<div class="page-heading"><p class="eyebrow">The voyager's atlas</p><h1>{{ page.title | escape }}</h1>{% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}</div>{% endunless %}
+{% unless page.hide_title %}
+{% assign section_info = site.data.sections | where: "key", page.collection_key | first %}
+{% assign section_art = site.static_files | where: "path", section_info.image | first %}
+{% if section_info and section_art %}<div class="section-banner"><img src="{{ section_art.path | relative_url }}" alt="" width="720" height="960">{% endif %}
+<div class="page-heading"><h1>{{ page.title | escape }}</h1>{% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% elsif section_info %}<p class="lead">{{ section_info.description | escape }}</p>{% endif %}</div>
+{% if section_info and section_art %}</div>{% endif %}
+{% endunless %}
 {% if page.image %}<img class="page-art" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}">{% endif %}
 {{ content }}
 </main>
-<footer><div class="footer-inner"><img src="{{ '/assets/images/compass.svg' | relative_url }}" alt="" width="34" height="34"><span>Fortune favors the foolish.<small>An unofficial Daggerheart campaign.</small></span><a href="{{ '/' | relative_url }}">Return to port</a></div></footer>
+<footer><div class="footer-inner"><img src="{{ '/assets/images/compass.svg' | relative_url }}" alt="" width="34" height="34"><span>A Voyage West<small>An unofficial Daggerheart campaign.</small></span><a href="{{ '/' | relative_url }}">Home</a></div></footer>
 </body></html>
