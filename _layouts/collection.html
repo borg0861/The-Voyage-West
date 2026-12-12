@@ -6,7 +6,7 @@ layout: default
 {% if documents.size > 0 %}
 <ul class="document-list">
 {% for document in documents %}
-<li><a href="{{ document.url | relative_url }}">{{ document.title | escape }}</a>{% if document.summary %}<p>{{ document.summary | escape }}</p>{% endif %}</li>
+<li><a class="document-link" href="{{ document.url | relative_url }}"><img class="card-art" src="{{ document.image | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy"><span class="card-copy"><span class="doc-title">{{ document.title | escape }}</span>{% if document.summary %}<p>{{ document.summary | escape }}</p>{% endif %}</span></a></li>
 {% endfor %}
 </ul>
 {% else %}
