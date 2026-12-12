@@ -15,6 +15,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare section artwork
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          archive = Path("voyage-west-artwork.zip")
+          target = Path("assets/images/sections")
+          target.mkdir(parents=True, exist_ok=True)
+          names = ["hero", "campaign", "locations", "characters", "adventures", "sessions", "rules"]
+          if archive.exists():
+              with ZipFile(archive) as z:
+                  for name in names:
+                      dest = target / (name + ".webp")
+                      if dest.is_file():
+                          continue
+                      matches = [entry for entry in z.namelist() if PurePosixPath(entry).name == dest.name and not entry.startswith("__MACOSX/")]
+                      if len(matches) != 1:
+                          raise RuntimeError(f"Expected exactly one {dest.name}, found {matches}")
+                      data = z.read(matches[0])
+                      if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+                          raise RuntimeError(f"Invalid WebP: {dest.name}")
+                      dest.write_bytes(data)
+          for name in names:
+              dest = target / (name + ".webp")
+              if not dest.is_file():
+                  raise RuntimeError(f"Missing artwork: {dest}")
+              print(f"{dest}: {dest.stat().st_size} bytes")
+          PY
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
