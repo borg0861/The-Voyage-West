@@ -3,12 +3,14 @@ layout: default
 ---
 {{ content }}
 {% assign documents = site[page.collection_key] | sort_natural: 'title' %}
+{% assign section_info = site.data.sections | where: "key", page.collection_key | first %}
+{% assign section_art = site.static_files | where: "path", section_info.image | first %}
 {% if documents.size > 0 %}
 <ul class="document-list">
 {% for document in documents %}
-<li><a class="document-link" href="{{ document.url | relative_url }}"><img class="card-art" src="{{ document.image | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy"><span class="card-copy"><span class="doc-title">{{ document.title | escape }}</span>{% if document.summary %}<p>{{ document.summary | escape }}</p>{% endif %}</span></a></li>
+<li><a class="document-link" href="{{ document.url | relative_url }}"><img class="card-art" src="{{ document.image | default: section_art.path | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy"><span class="card-copy"><span class="doc-title">{{ document.title | escape }}</span>{% if document.summary %}<p>{{ document.summary | escape }}</p>{% endif %}</span></a></li>
 {% endfor %}
 </ul>
 {% else %}
-<p>No entries have been charted yet.</p>
+<p>No entries yet.</p>
 {% endif %}
