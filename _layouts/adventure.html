@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% if page.tier or page.party_size or page.duration %}
+<dl class="adventure-meta">
+{% if page.tier %}<div><dt>Tier</dt><dd>{{ page.tier | escape }}</dd></div>{% endif %}
+{% if page.party_size %}<div><dt>Heroes</dt><dd>{{ page.party_size | escape }}</dd></div>{% endif %}
+{% if page.duration %}<div><dt>Duration</dt><dd>{{ page.duration | escape }}</dd></div>{% endif %}
+</dl>
+{% endif %}
+{% if page.overview %}<section class="adventure-overview"><h2>Adventure Overview</h2>{{ page.overview | markdownify }}</section>{% endif %}
+{% assign gm_body = content | strip %}
+{% if gm_body != empty %}
+<details class="gm-content">
+  <summary><strong>GM Content — Contains Spoilers</strong><span>Adventure details, encounters, and secrets. Expand to read.</span></summary>
+  <div class="gm-body">{{ content }}</div>
+</details>
+{% endif %}

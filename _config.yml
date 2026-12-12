@@ -28,6 +28,11 @@ defaults:
       path: ""
     values:
       layout: default
+  - scope:
+      path: ""
+      type: adventures
+    values:
+      layout: adventure
 exclude:
   - README.md
   - Gemfile

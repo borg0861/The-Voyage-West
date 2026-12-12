@@ -1,0 +1,18 @@
+{%- assign entry_collection = include.collection -%}
+{%- assign allowed_collections = "characters,locations,campaign,rules" | split: "," -%}
+{%- assign entry_matches = site[entry_collection] | where: "entry_id", include.id -%}
+{%- assign embedded_entry = entry_matches | first -%}
+{% if allowed_collections contains entry_collection and include.id and entry_matches.size == 1 %}
+<aside class="embedded-entry">
+  <header class="embedded-entry-header">
+    {% if embedded_entry.image %}<img src="{{ embedded_entry.image | relative_url }}" alt="{{ embedded_entry.image_alt | default: '' | escape }}" loading="lazy">{% endif %}
+    <div><span class="embedded-entry-kind">{{ entry_collection | capitalize }}</span><h3><a href="{{ embedded_entry.url | relative_url }}">{{ embedded_entry.title | escape }}</a></h3>{% if embedded_entry.summary %}<p>{{ embedded_entry.summary | escape }}</p>{% endif %}</div>
+  </header>
+  {% unless include.mode == "summary" %}
+  <div class="embedded-entry-body">{{ embedded_entry.content | markdownify }}</div>
+  {% endunless %}
+  <footer class="embedded-entry-footer"><a href="{{ embedded_entry.url | relative_url }}">View full entry <span aria-hidden="true">→</span></a></footer>
+</aside>
+{% else %}
+<p class="entry-error" role="note">Unresolved entry: {{ entry_collection | escape }}/{{ include.id | escape }} (expected one matching entry).</p>
+{% endif %}
