@@ -1,0 +1,36 @@
+title: A Magnificent, Catastrophic, and Entirely Voluntary Voyage West
+short_title: A Voyage West
+description: A Daggerheart campaign of maritime exploration and magnificent absurdity.
+url: "https://borg0861.github.io"
+baseurl: "/The-Voyage-West"
+markdown: kramdown
+collections:
+  campaign:
+    output: true
+    permalink: /campaign/:path/
+  locations:
+    output: true
+    permalink: /locations/:path/
+  characters:
+    output: true
+    permalink: /characters/:path/
+  adventures:
+    output: true
+    permalink: /adventures/:path/
+  sessions:
+    output: true
+    permalink: /sessions/:path/
+  rules:
+    output: true
+    permalink: /rules/:path/
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - script

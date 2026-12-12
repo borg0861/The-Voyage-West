@@ -1,0 +1,12 @@
+- key: campaign
+  title: Campaign
+- key: locations
+  title: Locations
+- key: characters
+  title: Characters
+- key: adventures
+  title: Adventures
+- key: sessions
+  title: Session Logs
+- key: rules
+  title: Rules

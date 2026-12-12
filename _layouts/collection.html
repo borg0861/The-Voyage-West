@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{{ content }}
+{% assign documents = site[page.collection_key] | sort_natural: 'title' %}
+{% if documents.size > 0 %}
+<ul class="document-list">
+{% for document in documents %}
+<li><a href="{{ document.url | relative_url }}">{{ document.title | escape }}</a>{% if document.summary %}<p>{{ document.summary | escape }}</p>{% endif %}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No entries have been charted yet.</p>
+{% endif %}
