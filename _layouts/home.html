@@ -1,0 +1,6 @@
+---
+layout: default
+hide_title: true
+---
+<section class="hero"><div class="hero-copy"><p class="eyebrow">An atlas of improbable adventures</p><h1><span>A Magnificent, Catastrophic, and Entirely Voluntary</span><strong>Voyage West</strong></h1><div class="hero-rule" aria-hidden="true">✦</div><div class="hero-intro">{{ content }}</div><a class="cta" href="{{ '/campaign/' | relative_url }}">Embark on the voyage <span aria-hidden="true">→</span></a></div></section>
+<section class="atlas"><p class="eyebrow">Chart your course</p><h2>The Voyager's Atlas</h2><div class="atlas-grid">{% for section in site.data.sections %}{% assign section_url = section.key | prepend: '/' | append: '/' %}<a class="atlas-card" href="{{ section_url | relative_url }}"><span class="atlas-number">0{{ forloop.index }}</span><span class="atlas-symbol" aria-hidden="true">{{ section.symbol }}</span><h3>{{ section.title | escape }}</h3><p>{{ section.description | escape }}</p><span class="atlas-arrow" aria-hidden="true">→</span></a>{% endfor %}</div></section>
