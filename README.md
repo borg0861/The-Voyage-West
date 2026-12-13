@@ -421,3 +421,7 @@ Adversary optional fields: `damage_dice` is a simple dice expression such as `1d
 Damage entry uses Major and Severe thresholds, with zero damage marking zero HP. Massive damage is an explicit optional toggle. Countdown and feature-use counters are manually created per adversary or encounter; reset restores their starting value. Compact mode hides secondary notes/counters temporarily. Export/import is per encounter, including campaign Fear, not a whole-campaign backup. Old per-encounter Fear is not migrated; set the shared pool manually on first use. Existing enemy HP, Stress and notes remain in the original storage key. Browser storage remains device-local.
 
 Mechanical unit tests: `node --test script/encounter-rules.test.cjs`. GitHub Actions also checks tracker JavaScript syntax before building.
+
+### Visual countdown clocks
+
+All manually added countdown and feature-use counters display a circular clock, with one segment per step for maxima from 2 to 24 and a continuous progress ring for other maxima. The center shows the remaining count; segments fill clockwise as the counter decreases. Minus advances, plus rewinds, Reset restores the initial value, and zero is labeled Complete. Existing saved counters automatically receive the new presentation without changing their stored values.

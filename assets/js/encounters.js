@@ -6,9 +6,38 @@
   const setFear=value=>{campaignFear=clamp(value,12);fearInputs.forEach(i=>i.value=campaignFear);try{localStorage.setItem(fearKey,String(campaignFear));}catch{}};
   window.addEventListener('storage',e=>{if(e.key===fearKey){campaignFear=clamp(e.newValue,12);fearInputs.forEach(i=>i.value=campaignFear);}});
   const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b;};
-  function counters(container,items,save,defaults=[]){
+  function clock(c){
+    const node=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    node.setAttribute('viewBox','0 0 100 100');node.setAttribute('class','countdown-clock'+(c.value===0?' complete':''));
+    node.setAttribute('role','img');node.setAttribute('aria-label',c.name+': '+c.value+' of '+c.max+' remaining');
+    const make=(tag,attrs)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);node.append(e);return e;};
+    const segments=c.max<=24?c.max:1, elapsed=c.max-c.value, circumference=2*Math.PI*39;
+    if(segments===1){
+      make('circle',{cx:50,cy:50,r:39,class:'clock-empty',fill:'none','stroke-width':15});
+      if(elapsed>0)make('circle',{cx:50,cy:50,r:39,class:'clock-filled',fill:'none','stroke-width':15,'stroke-dasharray':(circumference*elapsed/c.max)+' '+circumference,transform:'rotate(-90 50 50)'});
+    }else{
+      const length=circumference/segments,gap=Math.min(4,length*.22);
+      for(let i=0;i<segments;i++)make('circle',{cx:50,cy:50,r:39,class:i<elapsed?'clock-filled':'clock-empty',fill:'none','stroke-width':15,'stroke-dasharray':(length-gap)+' '+circumference,transform:'rotate('+(-90+i*360/segments+gap/length*180/segments)+' 50 50)'});
+    }
+    make('text',{x:50,y:48,class:'clock-number','text-anchor':'middle','dominant-baseline':'central'}).textContent=c.value;
+    make('text',{x:50,y:66,class:'clock-max','text-anchor':'middle'}).textContent='/ '+c.max;
+    return node;
+  }
+  function counters(container,items,save){
     const panel=el('div',null,'console-counters');
-    const render=()=>{panel.replaceChildren();for(const c of items){const row=el('div',null,'counter-row'),label=el('span',c.name+' — '+c.value+'/'+c.max+(c.value===0?' · Complete':''));const adjust=n=>{c.value=clamp(c.value+n,c.max);save();render();};row.append(label,btn('−',()=>adjust(-1)),btn('+',()=>adjust(1)),btn('Reset',()=>{c.value=c.max;save();render();}),btn('Delete',()=>{items.splice(items.indexOf(c),1);save();render();}));panel.append(row);}panel.append(btn('Add countdown / uses',()=>{const name=prompt('Countdown or feature name');if(!name||!name.trim())return;const max=Number(prompt('Starting count / maximum','4'));if(!Number.isInteger(max)||max<1||max>999)return;items.push({name:name.trim(),max,value:max});save();render();}));};render();container.append(panel);
+    function render(){
+      panel.replaceChildren();
+      for(const c of items){
+        const row=el('div',null,'counter-row'),body=el('div',null,'counter-body'),label=el('strong',c.name),status=el('span',c.value===0?'Complete':c.value+' remaining','counter-status'),controls=el('div',null,'counter-controls');
+        const adjust=n=>{c.value=clamp(c.value+n,c.max);save();render();};
+        const minus=btn('−',()=>adjust(-1)),plus=btn('+',()=>adjust(1));minus.disabled=c.value===0;plus.disabled=c.value===c.max;
+        minus.setAttribute('aria-label','Advance '+c.name);plus.setAttribute('aria-label','Rewind '+c.name);
+        controls.append(minus,plus,btn('Reset',()=>{c.value=c.max;save();render();}),btn('Delete',()=>{items.splice(items.indexOf(c),1);save();render();}));
+        body.append(label,status,controls);row.append(clock(c),body);panel.append(row);
+      }
+      panel.append(btn('Add countdown / uses',()=>{const name=prompt('Countdown or feature name');if(!name||!name.trim())return;const max=Number(prompt('Starting count / maximum','4'));if(!Number.isInteger(max)||max<1||max>999)return;items.push({name:name.trim(),max,value:max});save();render();}));
+    }
+    render();container.append(panel);
   }
   const el = (tag, text, cls) => { const node = document.createElement(tag); if (text != null) node.textContent = text; if (cls) node.className = cls; return node; };
   for (const root of document.querySelectorAll('.encounter-tracker')) {
