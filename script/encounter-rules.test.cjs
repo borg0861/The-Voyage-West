@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),r=require('../assets/js/encounter-rules.js');
+test('damage thresholds and optional massive damage',()=>{for(const [d,n] of [[0,0],[1,1],[4,1],[5,2],[9,2],[10,3],[20,3]])assert.equal(r.damageMarks(d,5,10),n);assert.equal(r.damageMarks(20,5,10,true),4);assert.equal(r.damageMarks(1,0,10),null);});
+test('dice rolls and invalid formulas',()=>{assert.deepEqual(r.roll('2d6+3',()=>0),{dice:[1,1],modifier:3,total:5});assert.equal(r.roll('1d20-2',()=>.999).total,18);assert.equal(r.roll('101d6'),null);assert.equal(r.roll('bad'),null);});
+test('legacy state normalized and capped',()=>{const x=r.normalizeEnemy({id:1,hp:99,stress:-1,notes:'test',counters:[{name:'Clock',max:4,value:8}]},4,2);assert.equal(x.hp,4);assert.equal(x.stress,0);assert.equal(x.vulnerable,false);assert.equal(x.counters[0].value,4);});

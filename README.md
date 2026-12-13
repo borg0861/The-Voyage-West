@@ -348,8 +348,8 @@ Encounter documents are not independently published. Their trackers appear where
 - Record conditions, effects and other reminders in the individual enemy notes.
 - Enemies with all HP marked are visually identified as defeated. Full Stress is indicated separately.
 - Add reinforcements with the group button. Remove enemies from view or restore removed enemies.
-- Adjust the manual Fear counter from zero to twelve.
-- Reset the encounter to its authored starting configuration when needed; confirmation is required.
+- Adjust the campaign-wide Fear counter from zero to twelve. It persists across encounters on the same browser.
+- Reset the encounter to its authored starting configuration when needed; confirmation is required. Campaign Fear is preserved.
 
 Tracker state is saved to browser local storage, scoped to the page URL and encounter ID. Reloading on the same browser normally restores it. Different browsers or devices do not share state. Clearing site data removes it. If browser storage is unavailable, the tracker still works during the current visit but cannot persist changes.
 
@@ -357,7 +357,7 @@ Saved groups are currently identified by their order in the roster. Reset an enc
 
 ### Current limitations
 
-The tracker does not yet calculate damage thresholds automatically, enforce conditions, roll attacks or damage, track feature uses or countdowns, calculate battle points, or share a campaign-wide Fear pool. Fear is encounter-local. Stat blocks and features are references, not an automated rules engine. The provisional Citadel Guard and encounter are for UI testing.
+The console calculates marked HP from entered damage and thresholds (optional massive damage), supports manual Vulnerable and Restrained toggles, attack and damage rolls, manually created countdowns and feature-use counters, compact view, encounter JSON export/import, and campaign-wide local Fear. Conditions and feature costs are not automatically enforced. Battle points are an authored roster estimate, not a live balance engine. The provisional Citadel Guard and encounter are for UI testing.
 
 ## Artwork and links
 
@@ -413,3 +413,11 @@ GitHub Pages should use **Settings → Pages → Source → GitHub Actions**. Pu
 | Changes not on live site | Check the latest deployment's commit and conclusion |
 
 All published material is public. Selective GM spoiler panels prevent accidental reading, not deliberate access.
+
+## GM console authoring additions
+
+Adversary optional fields: `damage_dice` is a simple dice expression such as `1d6+2` (separate from descriptive standard_attack); `battle_points` is the authored per-adversary point value. Attack rolls use the existing signed numeric attack field. The encounter may supply `party_size` (or inherit the adventure's party_size); baseline battle-point budget is 3 × party size + 2. The displayed roster total requires points for every group and does not account for special adjustments. The GM adjudicates hits, criticals, special damage rules and all feature costs.
+
+Damage entry uses Major and Severe thresholds, with zero damage marking zero HP. Massive damage is an explicit optional toggle. Countdown and feature-use counters are manually created per adversary or encounter; reset restores their starting value. Compact mode hides secondary notes/counters temporarily. Export/import is per encounter, including campaign Fear, not a whole-campaign backup. Old per-encounter Fear is not migrated; set the shared pool manually on first use. Existing enemy HP, Stress and notes remain in the original storage key. Browser storage remains device-local.
+
+Mechanical unit tests: `node --test script/encounter-rules.test.cjs`. GitHub Actions also checks tracker JavaScript syntax before building.

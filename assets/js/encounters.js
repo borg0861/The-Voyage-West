@@ -1,24 +1,36 @@
 (() => {
-  const clamp = (n, max) => Math.max(0, Math.min(max, Math.floor(Number(n) || 0)));
+  const {clamp,damageMarks,roll,normalizeEnemy}=window.VoyageRules;
+  const fearKey='voyage-campaign-fear-v1', fearInputs=[];
+  let campaignFear=0;
+  try { const existing=localStorage.getItem(fearKey); if(existing!==null)campaignFear=clamp(existing,12); } catch {}
+  const setFear=value=>{campaignFear=clamp(value,12);fearInputs.forEach(i=>i.value=campaignFear);try{localStorage.setItem(fearKey,String(campaignFear));}catch{}};
+  window.addEventListener('storage',e=>{if(e.key===fearKey){campaignFear=clamp(e.newValue,12);fearInputs.forEach(i=>i.value=campaignFear);}});
+  const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b;};
+  function counters(container,items,save,defaults=[]){
+    const panel=el('div',null,'console-counters');
+    const render=()=>{panel.replaceChildren();for(const c of items){const row=el('div',null,'counter-row'),label=el('span',c.name+' — '+c.value+'/'+c.max+(c.value===0?' · Complete':''));const adjust=n=>{c.value=clamp(c.value+n,c.max);save();render();};row.append(label,btn('−',()=>adjust(-1)),btn('+',()=>adjust(1)),btn('Reset',()=>{c.value=c.max;save();render();}),btn('Delete',()=>{items.splice(items.indexOf(c),1);save();render();}));panel.append(row);}panel.append(btn('Add countdown / uses',()=>{const name=prompt('Countdown or feature name');if(!name||!name.trim())return;const max=Number(prompt('Starting count / maximum','4'));if(!Number.isInteger(max)||max<1||max>999)return;items.push({name:name.trim(),max,value:max});save();render();}));};render();container.append(panel);
+  }
   const el = (tag, text, cls) => { const node = document.createElement(tag); if (text != null) node.textContent = text; if (cls) node.className = cls; return node; };
   for (const root of document.querySelectorAll('.encounter-tracker')) {
     const key = 'voyage-encounter-v1:' + root.dataset.page + ':' + root.dataset.encounter;
     const groups = [...root.querySelectorAll('.tracker-group')];
     const toolbar = root.querySelector('.tracker-toolbar'), fear = root.querySelector('[data-fear]'), status = root.querySelector('[data-save-status]');
-    const fresh = () => ({fear:0, groups:Object.fromEntries(groups.map(g => [g.dataset.group, Array.from({length:clamp(g.dataset.count,100)}, (_,i)=>({id:i+1,hp:0,stress:0,notes:'',removed:false}))]))});
+    const fresh = () => ({counters:[], groups:Object.fromEntries(groups.map(g => [g.dataset.group, Array.from({length:clamp(g.dataset.count,100)}, (_,i)=>({id:i+1,hp:0,stress:0,notes:'',removed:false}))]))});
     let state = fresh();
-    try { const saved = JSON.parse(localStorage.getItem(key)); if(saved && saved.groups && typeof saved.groups === 'object') { state.fear=clamp(saved.fear,12); for(const g of groups) {const old=saved.groups[g.dataset.group]; if(Array.isArray(old)) state.groups[g.dataset.group]=old.filter(x=>x && Number.isInteger(x.id)&&x.id>0).map(x=>({id:x.id,hp:clamp(x.hp,Number(g.dataset.hp)),stress:clamp(x.stress,Number(g.dataset.stress)),notes:typeof x.notes==='string'?x.notes:'',removed:!!x.removed}));} } } catch {}
+    try { const saved = JSON.parse(localStorage.getItem(key)); if(saved && saved.groups && typeof saved.groups === 'object') { state.counters=normalizeEnemy({id:0,counters:saved.counters},0,0).counters; for(const g of groups) {const old=saved.groups[g.dataset.group]; if(Array.isArray(old)) state.groups[g.dataset.group]=old.filter(x=>x && Number.isInteger(x.id)&&x.id>0).map(x=>normalizeEnemy(x,Number(g.dataset.hp)||0,Number(g.dataset.stress)||0));} } } catch {}
     function save(){try{localStorage.setItem(key,JSON.stringify(state));status.textContent='Saved on this device';}catch{status.textContent='Not saved — browser storage unavailable';}}
     function renderGroup(g){
       const list=g.querySelector('.tracker-instances');list.replaceChildren();
       const instances=state.groups[g.dataset.group], hpMax=Number(g.dataset.hp)||0, stressMax=Number(g.dataset.stress)||0;
       for(const x of instances){
         if(x.removed)continue;
+        x.counters ||= [];
         const card=el('article',null,'enemy-instance'), name=g.dataset.name+' '+x.id;
         const head=el('div',null,'enemy-heading');head.append(el('strong',name));
         const condition=el('span',null,'enemy-status');head.append(condition);
         const refresh=()=>{const defeated=hpMax>0&&x.hp>=hpMax;card.classList.toggle('defeated',defeated);condition.textContent=defeated?'Defeated':stressMax>0&&x.stress>=stressMax?'Stress full':'';};
         card.append(head);
+        const updates={};
         for(const [field,label,max] of [['hp','HP marked',hpMax],['stress','Stress marked',stressMax]]){
           const row=el('div',null,'resource-track'), caption=el('span');row.append(caption);
           const minus=el('button','−'),plus=el('button','+');minus.type=plus.type='button';
@@ -27,15 +39,30 @@
           for(let i=1;i<=max;i++){const b=el('button',String(i));b.type='button';b.setAttribute('aria-label',name+' '+field+' slot '+i);b.onclick=()=>{x[field]=x[field]===i?i-1:i;update();};pips.append(b);buttons.push(b);}
           function update(){caption.textContent=label+': '+x[field]+' / '+max;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i<x[field])));minus.disabled=x[field]===0;plus.disabled=x[field]>=max;refresh();save();}
           minus.onclick=()=>{x[field]=clamp(x[field]-1,max);update();};plus.onclick=()=>{x[field]=clamp(x[field]+1,max);update();};
-          row.append(minus,pips,plus);card.append(row);update();
+          row.append(minus,pips,plus);card.append(row);updates[field]=update;update();
         }
+        const conditions=el('div',null,'console-conditions');
+        for(const field of ['vulnerable','restrained']){const label=el('label'),check=el('input');check.type='checkbox';check.checked=!!x[field];check.onchange=()=>{x[field]=check.checked;save();};label.append(check,document.createTextNode(' '+field[0].toUpperCase()+field.slice(1)));conditions.append(label);}card.append(conditions);
+        const mechanics=el('div',null,'console-mechanics'), damage=el('input');damage.type='number';damage.min=0;damage.placeholder='Damage';damage.setAttribute('aria-label',name+' incoming damage');
+        const thresholds=g.dataset.thresholds.split(',').map(Number), valid=thresholds.length===2&&thresholds.every(Number.isFinite)&&thresholds[0]>0&&thresholds[1]>=thresholds[0];
+        const result=el('span',null,'roll-result');result.setAttribute('role','status');
+        if(valid){const massive=el('label'),check=el('input');check.type='checkbox';massive.append(check,document.createTextNode(' Massive damage rule'));const apply=btn('Apply damage',()=>{const marks=damageMarks(Number(damage.value),thresholds[0],thresholds[1],check.checked);if(marks===null)return;const before=x.hp;x.hp=clamp(x.hp+marks,hpMax);updates.hp();result.textContent='Marked '+(x.hp-before)+' HP ('+marks+' before cap)';});mechanics.append(damage,apply,massive);}
+        const attack=String(g.dataset.attack||'').trim();if(/^[+-]?\d+$/.test(attack))mechanics.append(btn('Roll ATK',()=>{const r=roll('1d20'+(Number(attack)>=0?'+':'')+Number(attack));result.textContent='Attack: '+r.total+' (d20 '+r.dice[0]+', modifier '+r.modifier+')';}));
+        if(roll(g.dataset.damage,()=>0))mechanics.append(btn('Roll damage',()=>{const r=roll(g.dataset.damage);result.textContent='Damage: '+r.total+' ('+r.dice.join(', ')+', modifier '+r.modifier+')';}));
+        mechanics.append(result);card.append(mechanics);
+        const more=el('details',null,'console-extra');more.append(el('summary','Countdowns / feature uses'));counters(more,x.counters,save);card.append(more);
         const note=el('label','Conditions / notes');const input=el('input');input.type='text';input.value=x.notes;input.placeholder='Vulnerable, Restrained…';input.oninput=()=>{x.notes=input.value;save();};note.append(input);card.append(note);
         const remove=el('button','Remove');remove.type='button';remove.onclick=()=>{x.removed=true;save();renderGroup(g);};card.append(remove);refresh();list.append(card);
       }
       if(instances.some(x=>x.removed)){const restore=el('button','Restore removed enemies');restore.type='button';restore.onclick=()=>{instances.forEach(x=>x.removed=false);save();renderGroup(g);};list.append(restore);}
     }
-    toolbar.hidden=false;fear.value=state.fear;fear.oninput=()=>{state.fear=clamp(fear.value,12);save();};fear.onchange=()=>{fear.value=state.fear;};
-    root.querySelector('[data-reset]').onclick=()=>{if(confirm('Reset all HP, Stress, Fear, notes and enemy counts for this encounter?')){state=fresh();fear.value=0;groups.forEach(renderGroup);save();}};
+    toolbar.hidden=false;fearInputs.push(fear);fear.value=campaignFear;fear.onchange=()=>setFear(fear.value);
+    const shared=root.querySelector('[data-counters]');function renderShared(){shared.replaceChildren();counters(shared,state.counters,save);}renderShared();
+    root.querySelector('[data-compact]').onclick=()=>{const on=root.classList.toggle('compact-console');root.querySelector('[data-compact]').setAttribute('aria-pressed',String(on));};
+    root.querySelector('[data-export]').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,key,state,fear:campaignFear},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=root.dataset.encounter+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+    root.querySelector('[data-import]').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.version!==1||data.key!==key||!data.state||!data.state.groups)throw Error('Wrong encounter or invalid file');const next=fresh();for(const g of groups){const list=data.state.groups[g.dataset.group];if(!Array.isArray(list)||list.length>1000||list.some(x=>!x||!Number.isInteger(x.id)||x.id<1)||new Set(list.map(x=>x.id)).size!==list.length)throw Error('Invalid roster');next.groups[g.dataset.group]=list.map(x=>normalizeEnemy(x,Number(g.dataset.hp)||0,Number(g.dataset.stress)||0));}next.counters=normalizeEnemy({id:0,counters:data.state.counters},0,0).counters;if(confirm('Replace this encounter progress and campaign Fear?')){state=next;setFear(data.fear);groups.forEach(renderGroup);renderShared();save();}}catch(err){alert('Import failed: '+err.message);}finally{e.target.value='';}};
+    const points=groups.reduce((sum,g)=>sum+(Number(g.dataset.points)||0)*clamp(g.dataset.count,100),0);const budget=root.querySelector('[data-budget]');if(groups.length&&groups.every(g=>g.dataset.points!=='')){budget.textContent='Authored roster: '+points+' battle points';if(root.dataset.partySize)budget.textContent+=' · baseline budget '+(3*Number(root.dataset.partySize)+2);}
+    root.querySelector('[data-reset]').onclick=()=>{if(confirm('Reset all HP, Stress, conditions, countdowns, notes and enemy counts? Campaign Fear is unchanged.')){state=fresh();groups.forEach(renderGroup);renderShared();save();}};
     for(const g of groups){const add=g.querySelector('[data-add]');add.hidden=false;add.onclick=()=>{const list=state.groups[g.dataset.group];list.push({id:Math.max(0,...list.map(x=>x.id))+1,hp:0,stress:0,notes:'',removed:false});save();renderGroup(g);};renderGroup(g);}
   }
 })();

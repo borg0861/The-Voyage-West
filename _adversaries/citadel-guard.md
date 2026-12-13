@@ -9,6 +9,8 @@ thresholds: [5, 10]
 hp: 4
 stress: 2
 attack: "+1"
+damage_dice: "1d6+2"
+battle_points: 2
 standard_attack: "Guard's strike — Melee — 1d6+2 physical"
 motives: Defend access to the citadel
 ---
