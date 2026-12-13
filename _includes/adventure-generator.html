@@ -1,0 +1,27 @@
+<section class="adventure-generator" data-adventure-generator>
+<script type="application/json" data-tables>{{ site.data.adventure_generator | jsonify | replace: '<', '\u003c' }}</script>
+<div data-generator-controls hidden>
+<div class="generator-simple"><p data-idea aria-live="polite"></p><button type="button" data-generate>Generate another adventure</button></div>
+<details class="generator-advanced"><summary>Customize the idea</summary><div class="generator-actions"><button type="button" data-unlock>Unlock all</button></div>
+<div class="generator-grid">
+{% for table in site.data.adventure_generator %}
+<section class="generator-card" data-table="{{ table.key }}">
+<header><h2>{{ table.label }} <small>d{{ table.entries.size }}</small></h2><span data-roll></span></header>
+<p class="generator-result" data-result aria-live="polite"></p>
+<div class="generator-actions"><button type="button" data-reroll>Reroll</button><label><input type="checkbox" data-lock> Lock result</label></div>
+<label class="generator-select">Choose a result<select data-pick>{% for item in table.entries %}<option value="{{ forloop.index0 }}">{{ forloop.index }}. {{ item | escape }}</option>{% endfor %}</select></label>
+</section>
+{% endfor %}
+</div>
+<label class="generator-select">Development notes<textarea data-notes rows="5" placeholder="How do these results fit together? What do the heroes want?"></textarea></label>
+<h2>Adventure sketch</h2>
+<label class="generator-select">Markdown output<textarea data-output rows="12" readonly></textarea></label>
+<div class="generator-actions"><button type="button" data-copy>Copy Markdown</button><button type="button" data-download>Download Markdown</button></div>
+<p data-generator-status role="status"></p></details>
+</div>
+<noscript>Enable JavaScript for rolling and exporting. The reference tables below remain available.</noscript>
+<details class="generator-tables"><summary>View all reference tables</summary>{% for table in site.data.adventure_generator %}<h2>{{ table.label }} (d{{ table.entries.size }})</h2><ol>{% for item in table.entries %}<li>{{ item | escape }}</li>{% endfor %}</ol>{% endfor %}</details>
+<p class="generator-note">Editorial note: some table entries were reconstructed from the established campaign framework. The tables remain editable in the repository.</p>
+</section>
+<script src="{{ '/assets/js/generator-core.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/generator.js' | relative_url }}" defer></script>

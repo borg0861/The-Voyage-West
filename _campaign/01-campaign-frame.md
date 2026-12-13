@@ -1,27 +1,44 @@
 ---
 title: The Campaign Frame
+entry_id: campaign-frame
 summary: The premise, tone, and expectations for a voyage into the Western Ocean.
-layout: default
 ---
 
-## The campaign
+## The premise
 
-You are a crew of adventurers sailing west in search of wealth, fame, and whatever inexplicable nonsense the ocean has to offer. Your ship is your mobile home and base of operations. Expeditions are episodic, and returning to port to rest and resupply is always an option.
+A few years ago, a daring crew sailed west into waters most maps treated as decorative warnings. They returned with stories of impossible islands, ancient ruins, strange creatures, and enough treasure to make them fabulously wealthy. Now everyone wants to go.
 
-The ship's debt is background flavor, not a compulsory plot hook or a financial management game.
+The heroes are one such crew. They have a ship, a home port, a growing debt, and the freedom to decide where to sail next. Their ambition is to discover extraordinary places, find wealth and earn fame. Each voyage is a new adventure; there is no required final destination.
 
-## Tone and themes
+## The promise of the campaign
 
-Expect high-seas adventure, exploration, discovery, combat, humor, weird fantasy, and the occasional tragedy.
+- **Discovery:** Every expedition introduces somewhere or something the crew could not have anticipated.
+- **Agency:** The heroes choose what interests them, how they approach it, and what they do about the trouble they find.
+- **Adventure:** Dangerous exploration, conflict, strange magic, and spectacular complications are ordinary features of the Western Ocean.
+- **Absurdity with conviction:** The world takes itself seriously, even when its circumstances are ridiculous.
 
-- The world is stranger than anyone expects.
-- Absurdity and danger often go hand in hand.
-- The inhabitants generally take their own circumstances seriously, however ridiculous those circumstances may seem to outsiders.
-- Creative, unexpected, reckless, and occasionally spectacularly foolish solutions are welcome.
+Humor comes from the internal logic of strange places, personalities and institutions, not a constant stream of jokes. Genuine danger and occasional tragedy can coexist with comedy.
 
-The humor comes from strange places, personalities, institutions, and the consequences of their own internal logic rather than a constant stream of jokes.
+## Establishing the crew
 
-## The shape of an adventure
+Discuss what wealth and fame mean to each hero, how they became a crew, and what makes their ship feel like home. Encourage different ancestries, ambitions and approaches to danger. Agree on the desired balance of comedy, combat, exploration and emotional stakes. The crew should want to continue adventuring together.
 
-The crew's desire to explore is the reason to set sail. An expedition does not need a separate quest-giver or an obligation to justify its existence. The crew can discover new places, meet their inhabitants, become entangled in local problems, and pursue opportunities of their own choosing.
+## The ship and home port
 
+The ship connects otherwise independent expeditions. It is the crew's mobile home, a place to carry discoveries and a reason to return to familiar waters. Home port offers markets, repairs, rumors, resupply and opportunities to establish a reputation.
+
+The ship's debt is background flavor, not a compulsory quest, financial simulation or punishment for choosing an unexpected destination.
+
+## The shape of play
+
+An expedition starts with a destination or discovery, rather than requiring a quest-giver. A typical adventure introduces a place, reveals its inhabitants or peculiarities, presents a problem or opportunity, and escalates toward a decision or confrontation. The heroes determine the outcome and what they carry away.
+
+Return to port when it suits the fiction. Recurring rivals, contacts and discoveries can connect adventures, but the frame does not require a single overarching story.
+
+## Running the Western Ocean
+
+Prepare situations rather than predetermined solutions. Establish what the inhabitants want, what is at stake, and what changes if the heroes do nothing. Telegraph danger and give the crew meaningful choices. Let competent action and clever ideas matter, even when the situation becomes spectacularly strange.
+
+Most expeditions should contain something extraordinary; ordinary maritime incidents are occasional contrasts. Avoid making political intrigue or compulsory obligations the default focus. Rewards can include treasure, unusual objects, allies, discoveries and fame.
+
+Use Daggerheart's normal rules and tailor encounters to the actual party. The adventures and tools on this site are modular aids, not additional mandatory campaign systems.

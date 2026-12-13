@@ -1,5 +1,6 @@
 ---
 title: The Western Ocean
+entry_id: western-ocean
 summary: Impossible geography, diverse civilizations, magic, and the remnants of the ancient world.
 layout: default
 ---
@@ -42,3 +43,11 @@ Remnants of one or more ancient civilizations lie scattered across the ocean. Th
 ## Rival crews
 
 Other expeditionary crews are a frequent source of competition in the Western Ocean.
+
+## The Demon Spider Monkey King
+
+The Demon Spider Monkey King is a known, distant threat to the civilized world. His existence is part of the setting's wider dangers, not a compulsory antagonist or the inevitable conclusion of the campaign. An expedition need never involve him.
+
+## Discovering new places
+
+The ocean's geography is deliberately open. Introduce new islands, cultures, institutions, and extraordinary phenomena as adventures demand. Preserve the internal logic of each discovery rather than requiring a single universal explanation.

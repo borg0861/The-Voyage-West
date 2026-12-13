@@ -28,20 +28,25 @@
     function render(){
       panel.replaceChildren();
       for(const c of items){
-        const row=el('div',null,'counter-row'),body=el('div',null,'counter-body'),label=el('strong',c.name),status=el('span',c.value===0?'Complete':c.value+' remaining','counter-status'),controls=el('div',null,'counter-controls');
+        const row=el('div',null,'counter-row'),body=el('div',null,'counter-body'),name=el('input'),controls=el('div',null,'counter-controls'),sizes=el('div',null,'clock-sizes');
+        name.type='text';name.value=c.name;name.setAttribute('aria-label','Clock name');name.oninput=()=>{c.name=name.value;save();row.querySelector('svg').setAttribute('aria-label',c.name+': '+c.value+' of '+c.max+' remaining');};
+        for(const n of [...new Set([3,4,5,6,8,10,12,c.max])].sort((a,b)=>a-b)){
+          const b=btn(String(n),()=>{const elapsed=c.max-c.value;c.max=n;c.value=clamp(n-elapsed,n);save();render();});b.setAttribute('aria-pressed',String(c.max===n));b.setAttribute('aria-label',n+' segments');sizes.append(b);
+        }
         const adjust=n=>{c.value=clamp(c.value+n,c.max);save();render();};
-        const minus=btn('−',()=>adjust(-1)),plus=btn('+',()=>adjust(1));minus.disabled=c.value===0;plus.disabled=c.value===c.max;
-        minus.setAttribute('aria-label','Advance '+c.name);plus.setAttribute('aria-label','Rewind '+c.name);
-        controls.append(minus,plus,btn('Reset',()=>{c.value=c.max;save();render();}),btn('Delete',()=>{items.splice(items.indexOf(c),1);save();render();}));
-        body.append(label,status,controls);row.append(clock(c),body);panel.append(row);
+        const minus=btn('−',()=>adjust(-1)),plus=btn('+',()=>adjust(1));minus.disabled=c.value===0;plus.disabled=c.value===c.max;minus.setAttribute('aria-label','Advance clock');plus.setAttribute('aria-label','Rewind clock');
+        const remove=btn('×',()=>{items.splice(items.indexOf(c),1);save();render();});remove.setAttribute('aria-label','Remove clock');
+        controls.append(minus,plus,remove);body.append(name,sizes,controls);row.append(clock(c),body);panel.append(row);
       }
-      panel.append(btn('Add countdown / uses',()=>{const name=prompt('Countdown or feature name');if(!name||!name.trim())return;const max=Number(prompt('Starting count / maximum','4'));if(!Number.isInteger(max)||max<1||max>999)return;items.push({name:name.trim(),max,value:max});save();render();}));
+      panel.append(btn('+ Add clock',()=>{items.push({name:'New clock',max:4,value:4});save();render();const names=panel.querySelectorAll('input');names[names.length-1].focus();names[names.length-1].select();}));
     }
     render();container.append(panel);
   }
   const el = (tag, text, cls) => { const node = document.createElement(tag); if (text != null) node.textContent = text; if (cls) node.className = cls; return node; };
   for (const root of document.querySelectorAll('.encounter-tracker')) {
-    const key = 'voyage-encounter-v1:' + root.dataset.page + ':' + root.dataset.encounter;
+    const source=new URLSearchParams(location.search).get('source');
+    const pageKey=source&&/^\/adventures\/[a-z0-9/-]+\/$/.test(source)?source:root.dataset.page;
+    const key = 'voyage-encounter-v1:' + pageKey + ':' + root.dataset.encounter;
     const groups = [...root.querySelectorAll('.tracker-group')];
     const toolbar = root.querySelector('.tracker-toolbar'), fear = root.querySelector('[data-fear]'), status = root.querySelector('[data-save-status]');
     const fresh = () => ({counters:[], groups:Object.fromEntries(groups.map(g => [g.dataset.group, Array.from({length:clamp(g.dataset.count,100)}, (_,i)=>({id:i+1,hp:0,stress:0,notes:'',removed:false}))]))});

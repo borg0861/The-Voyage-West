@@ -1,11 +1,19 @@
 ---
-title: Campaign
-layout: collection
+title: Campaign Frame
+layout: default
 collection_key: campaign
+summary: Everything a GM needs to establish and run a Voyage West campaign.
 ---
+{% assign frame = site.campaign | where: "entry_id", "campaign-frame" | first %}
+{{ frame.content | markdownify }}
 
-A few years ago, a daring crew sailed west into waters most maps treated as decorative warnings. They returned with stories of impossible islands, ancient ruins, strange creatures, and enough treasure to make them fabulously wealthy.
+{% assign ocean = site.campaign | where: "entry_id", "western-ocean" | first %}
+{{ ocean.content | markdownify }}
 
-Now, everyone wants to go.
+## Creating your own adventures
 
-You are one such crew. You have a ship, a home port, and a growing debt. Each voyage offers a new adventure, and there is no final destination.
+Use the generator for inspiration, not as a constraint. The Western Ocean has room for things that no table could anticipate.
+
+{% include adventure-generator.html %}
+
+<p><a class="action-link" href="{{ '/adventures/' | relative_url }}">Browse adventures →</a></p>
