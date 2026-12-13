@@ -4,8 +4,8 @@ require 'date'
 require 'pathname'
 
 module VoyageAudit
-  COLLECTIONS = %w[campaign characters locations adventures sessions rules adversaries environments encounters].freeze
-  EMBEDDABLE = %w[campaign characters locations rules adversaries environments].freeze
+  COLLECTIONS = %w[campaign characters locations adventures items rules adversaries environments encounters].freeze
+  EMBEDDABLE = %w[campaign characters locations items rules adversaries environments].freeze
   ID = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
   class Audit
     attr_reader :errors, :warnings, :docs, :references
@@ -141,6 +141,17 @@ module VoyageAudit
         else
           error(p,'environments must be an array')
         end
+      end
+      if m.key?('adventure_ids')
+        ids=m['adventure_ids']
+        if array?(ids)
+          ids.each{|id| ref(p,'adventures',id,'adventure association')}
+          error(p,'Duplicate adventure associations') unless ids.uniq.size==ids.size
+        else
+          error(p,'adventure_ids must be an array')
+        end
+      elsif %w[characters locations items adversaries environments encounters].include?(c)
+        warn(p,'No associated adventures declared')
       end
       validate_includes(d)
     end
