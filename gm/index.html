@@ -3,9 +3,5 @@ title: GM Tools
 summary: Prepare expeditions, build encounters, and manage campaign material.
 layout: default
 ---
-<div class="gm-tools-grid">
-{% assign tools = "Adventure Generator|/adventures/generator/|Roll inspiration for your next expedition.;Content Workshop|/workshop/|Compose reusable campaign entries and export Markdown.;Adversaries|/adversaries/|Browse the campaign's adversary stat blocks.;Environments|/environments/|Review hazards and environmental features.;Adventures|/adventures/|Open an adventure and run its encounters.;Rules|/rules/|Review campaign rules and references." | split: ";" %}
-{% for tool in tools %}{% assign parts = tool | split: "|" %}
-<a class="gm-tool" href="{{ parts[1] | relative_url }}"><h2>{{ parts[0] | escape }}</h2><p>{{ parts[2] | escape }}</p><span aria-hidden="true">→</span></a>
-{% endfor %}
-</div>
+<section class="tool-section"><div class="section-heading"><div><p class="eyebrow">Preparation</p><h2>Plan your next voyage</h2></div></div><div class="tool-card-grid">{% assign prep_tools = site.data.gm_tools | where: "group", "prepare" %}{% for tool in prep_tools %}{% include tool-card.html tool=tool %}{% endfor %}</div></section>
+<section class="tool-section"><div class="section-heading"><div><p class="eyebrow">Reference</p><h2>Run the campaign</h2></div></div><div class="tool-card-grid">{% assign reference_tools = site.data.gm_tools | where: "group", "reference" %}{% for tool in reference_tools %}{% include tool-card.html tool=tool %}{% endfor %}</div></section>

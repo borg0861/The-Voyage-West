@@ -1,0 +1,42 @@
+- key: generator
+  title: Adventure Generator
+  url: /adventures/generator/
+  description: Roll the elements of an improbable expedition.
+  action: Generate an adventure
+  image: /assets/images/sections/adventures.webp
+  group: prepare
+- key: workshop
+  title: Content Workshop
+  url: /workshop/
+  description: Compose entries, stat blocks and encounters without writing YAML by hand.
+  action: Create content
+  image: /assets/images/sections/rules.webp
+  group: prepare
+- key: adventures
+  title: Adventures
+  url: /adventures/
+  description: Open a prepared adventure and run its encounters.
+  action: Browse adventures
+  image: /assets/images/sections/adventures.webp
+  group: reference
+- key: adversaries
+  title: Adversaries
+  url: /adversaries/
+  description: Browse reusable adversary stat blocks.
+  action: Browse adversaries
+  image: /assets/images/sections/characters.webp
+  group: reference
+- key: environments
+  title: Environments
+  url: /environments/
+  description: Review hazards, impulses and environmental features.
+  action: Browse environments
+  image: /assets/images/sections/locations.webp
+  group: reference
+- key: rules
+  title: Rules
+  url: /rules/
+  description: Consult campaign mechanics and reference material.
+  action: Browse rules
+  image: /assets/images/sections/rules.webp
+  group: reference

@@ -1,0 +1,6 @@
+{% assign tool_card = include.tool %}
+<a class="tool-card" href="{{ tool_card.url | relative_url }}">
+  <span class="tool-card-symbol" aria-hidden="true">{% case tool_card.key %}{% when 'generator' %}✧{% when 'workshop' %}✎{% when 'adversaries' %}⚔{% when 'environments' %}◈{% when 'adventures' %}✦{% else %}☷{% endcase %}</span>
+  <span class="tool-card-copy"><strong>{{ tool_card.title | escape }}</strong><span>{{ tool_card.description | escape }}</span></span>
+  <span class="tool-card-arrow" aria-hidden="true">→</span>
+</a>

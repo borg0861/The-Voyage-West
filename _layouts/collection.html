@@ -2,13 +2,15 @@
 layout: default
 ---
 {{ content }}
+{% if page.collection_key == 'adventures' %}<section class="collection-tools" aria-label="Adventure preparation"><p class="eyebrow">Adventure preparation</p><div class="tool-card-grid">{% assign prep_tools = site.data.gm_tools | where: "group", "prepare" %}{% for tool in prep_tools %}{% include tool-card.html tool=tool %}{% endfor %}</div></section>{% endif %}
 {% assign documents = site[page.collection_key] | sort_natural: 'title' %}
 {% assign section_info = site.data.sections | where: "key", page.collection_key | first %}
 {% assign section_art = site.static_files | where: "path", section_info.image | first %}
 {% if documents.size > 0 %}
+{% if page.collection_key == "adventures" %}<h2 class="collection-list-title">Prepared Adventures</h2>{% endif %}
 <ul class="document-list">
 {% for document in documents %}
-<li><a class="document-link" href="{{ document.url | relative_url }}"><img class="card-art" src="{{ document.image | default: section_art.path | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy"><span class="card-copy"><span class="doc-title">{{ document.title | escape }}</span>{% if document.summary %}<p>{{ document.summary | escape }}</p>{% endif %}</span></a></li>
+<li><a class="document-link" href="{{ document.url | relative_url }}"><img class="card-art" src="{{ document.image | default: section_art.path | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy"><span class="card-copy"><span class="doc-title">{{ document.title | escape }}</span>{% if document.summary %}<p>{{ document.summary | escape }}</p>{% endif %}<span class="document-arrow" aria-hidden="true">→</span></span></a></li>
 {% endfor %}
 </ul>
 {% else %}

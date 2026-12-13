@@ -11,7 +11,7 @@
   {% unless include.mode == "summary" %}
   <div class="embedded-entry-body">{% if entry_collection == "adversaries" or entry_collection == "environments" %}{% include statblock.html stat=embedded_entry %}{% endif %}{{ embedded_entry.content | markdownify }}</div>
   {% endunless %}
-  <footer class="embedded-entry-footer"><a href="{{ embedded_entry.url | relative_url }}">View full entry <span aria-hidden="true">→</span></a></footer>
+  <div class="embedded-entry-footer"><a class="reference-link" href="{{ embedded_entry.url | relative_url }}">View full entry <span aria-hidden="true">→</span></a></div>
 </aside>
 {% else %}
 <p class="entry-error" role="note">Unresolved entry: {{ entry_collection | escape }}/{{ include.id | escape }} (expected one matching entry).</p>

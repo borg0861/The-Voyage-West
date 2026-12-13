@@ -3,6 +3,7 @@ title: Content Workshop
 summary: Build campaign entries, stat blocks and encounters without hand-writing YAML.
 layout: default
 ---
+<div class="tool-breadcrumb"><a href="{{ '/gm/' | relative_url }}">GM Tools</a><span aria-hidden="true">/</span><span>Content Workshop</span></div>
 <p>Create a draft, insert references from the published campaign, and export Markdown. Files are not published automatically.</p>
 <section data-author class="author-workshop">
 <script type="application/json" data-refs>[{% assign first_ref = true %}{% assign names = "campaign,characters,locations,rules,adversaries,environments,encounters" | split: "," %}{% for name in names %}{% for doc in site[name] %}{% if doc.entry_id %}{% unless first_ref %},{% endunless %}{% assign first_ref = false %}{"collection":{{ name | jsonify }},"id":{{ doc.entry_id | jsonify | replace: '<', '\u003c' }},"title":{{ doc.title | jsonify | replace: '<', '\u003c' }},"url":{% if name == "encounters" %}null{% else %}{{ doc.url | relative_url | jsonify }}{% endif %}}{% endif %}{% endfor %}{% endfor %}]</script>

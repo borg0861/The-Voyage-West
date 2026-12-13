@@ -451,3 +451,7 @@ The JSON report includes source locations and target IDs for reference auditing.
 ## GM-first interface
 
 The GM Tools hub is linked from primary navigation and the homepage. Adventure pages automatically generate a local outline from visible section headings and encounter titles, excluding concealed information and embedded stat blocks. On narrow screens the outline is collapsible. Encounter cards show key statistics, use separate HP and Stress colors, and group less frequent actions in expandable panels; compact mode retains access to clocks and notes. The workshop groups identity, mechanics, descriptive fields and optional artwork, and places narrative editing beside reference search on wide screens. The adventure generator uses a responsive grid. No storage keys, content schemas, or public URLs have changed. Minitest is declared in the Gemfile for the audit tests.
+
+## Shared editorial presentation
+
+GM tool destinations are defined once in `_data/gm_tools.yml`; the homepage, GM Tools hub and Adventures index use `_includes/tool-card.html` for consistent navigation. The homepage separates the illustrated campaign atlas from preparation tools. Use ordinary underlined links in prose, `action-link` for prominent navigation actions, and `reference-link` for compact reference actions. Shared CSS controls spacing, focus states, responsive cards and mobile navigation. Do not add isolated unstyled utility links to section indexes; use the shared tool cards or action styles. No content schemas or saved-state keys changed in this presentation pass.

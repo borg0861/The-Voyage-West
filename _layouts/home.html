@@ -22,9 +22,8 @@ hide_title: true
     {% endfor %}
   </aside>
 </section>
-<section class="home-gm-strip"><div><p class="eyebrow">Behind the screen</p><h2>GM Tools</h2></div><a href="{{ '/adventures/generator/' | relative_url }}">Generate an adventure</a><a href="{{ '/workshop/' | relative_url }}">Create content</a><a href="{{ '/gm/' | relative_url }}">All tools →</a></section>
-<section class="atlas">
-  <div class="section-heading"><h2>Campaign Resources</h2></div>
+<section class="atlas home-resources">
+  <div class="section-heading"><div><p class="eyebrow">The campaign atlas</p><h2>Campaign Resources</h2></div></div>
   <div class="atlas-grid">
     {% for section in site.data.sections %}
       {% assign section_url = section.key | prepend: '/' | append: '/' %}
@@ -35,4 +34,10 @@ hide_title: true
       </a>
     {% endfor %}
   </div>
+</section>
+
+<section class="home-tools">
+  <div class="section-heading"><div><p class="eyebrow">Behind the screen</p><h2>GM Tools</h2></div></div>
+  <div class="tool-card-grid">{% assign prep_tools = site.data.gm_tools | where: "group", "prepare" %}{% for tool in prep_tools %}{% include tool-card.html tool=tool %}{% endfor %}</div>
+  <div class="section-actions"><a class="action-link secondary" href="{{ '/gm/' | relative_url }}">Explore all GM tools <span aria-hidden="true">→</span></a></div>
 </section>
