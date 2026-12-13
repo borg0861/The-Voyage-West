@@ -433,3 +433,17 @@ The [generator](https://borg0861.github.io/The-Voyage-West/adventures/generator/
 ## Content workshop
 
 Open the [Content Workshop](https://borg0861.github.io/The-Voyage-West/workshop/) from Adventures or the footer. Choose a collection, complete the fields, add features or encounter roster groups, write Markdown, and insert existing references or selective spoiler panels. The workshop generates a live Markdown/YAML source preview, validates required fields and basic types, and provides the target repository path. Copy or download the file and commit it manually. It does not write to GitHub, load existing files for editing, upload artwork, or render a full Jekyll preview. Drafts are stored locally, one per collection; the searchable catalog is generated at build time from published entries with entry_id. Unpublished references can be entered manually in rosters. Validation is advisory for unpublished references and existing IDs; exported content still needs review. No credentials are required.
+
+## Repository content audit
+
+Run from the repository root after extracting section artwork (if needed):
+
+```sh
+bundle exec ruby script/audit-content.rb
+bundle exec ruby script/audit-content.rb --json
+bundle exec ruby script/audit-content.test.rb
+```
+
+The audit reads all nine Markdown collections and builds an index of stable identifiers and incoming references. Errors block GitHub Pages deployment; warnings do not. Errors cover malformed front matter, duplicate IDs, missing or mistyped required mechanical fields, invalid resource maxima and thresholds, unsupported dice expressions, missing artwork, unresolved literal entry/encounter includes, invalid roster counts, duplicate roster groups, repeated encounter IDs on a page, and unmatched/nested spoiler panels. Warnings identify missing optional IDs, missing artwork alternative text, missing battle-point values, embedded entries with nested includes, and entries with no incoming references. Unreferenced entries may be intentional standalone reference material.
+
+The JSON report includes source locations and target IDs for reference auditing. The auditor supports the documented literal include syntax and ignores fenced code examples; it is not a full Liquid interpreter or HTML link crawler. It does not validate game balance or every possible Daggerheart rule. Content Workshop validation remains an early advisory check; the repository audit is authoritative for publication. Automated audit tests and the audit run after artwork extraction and Ruby setup, before Jekyll builds the website.

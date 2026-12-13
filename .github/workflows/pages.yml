@@ -54,6 +54,10 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
+      - name: Test and audit campaign content
+        run: |
+          bundle exec ruby script/audit-content.test.rb
+          bundle exec ruby script/audit-content.rb
       - uses: actions/configure-pages@v5
         id: pages
       - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
