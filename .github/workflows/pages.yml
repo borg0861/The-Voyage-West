@@ -18,8 +18,9 @@ jobs:
       - name: Test encounter mechanics
         run: |
           node --check assets/js/encounters.js
-          node --test script/encounter-rules.test.cjs script/generator.test.cjs
+          node --test script/encounter-rules.test.cjs script/generator.test.cjs script/author.test.cjs
           node --check assets/js/generator.js
+          node --check assets/js/author.js
       - name: Prepare section artwork
         shell: bash
         run: |

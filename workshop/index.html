@@ -1,0 +1,29 @@
+---
+title: Content Workshop
+summary: Build campaign entries, stat blocks and encounters without hand-writing YAML.
+layout: default
+---
+<p>Create a draft, insert references from the published campaign, and export Markdown. Files are not published automatically.</p>
+<section data-author class="author-workshop">
+<script type="application/json" data-refs>[{% assign first_ref = true %}{% assign names = "campaign,characters,locations,rules,adversaries,environments,encounters" | split: "," %}{% for name in names %}{% for doc in site[name] %}{% if doc.entry_id %}{% unless first_ref %},{% endunless %}{% assign first_ref = false %}{"collection":{{ name | jsonify }},"id":{{ doc.entry_id | jsonify | replace: '<', '\u003c' }},"title":{{ doc.title | jsonify | replace: '<', '\u003c' }},"url":{% if name == "encounters" %}null{% else %}{{ doc.url | relative_url | jsonify }}{% endif %}}{% endif %}{% endfor %}{% endfor %}]</script>
+<div data-workspace hidden>
+<label>Content type<select data-type></select></label>
+<div class="author-grid" data-fields></div>
+<div data-extra></div>
+<h2>Markdown body</h2>
+<label>Content<textarea data-body rows="12" placeholder="Write the narrative, scene instructions or reference material here."></textarea></label>
+<button type="button" data-secret>Insert spoiler panel</button>
+<h2>Campaign references</h2>
+<label>Search existing entries<input type="search" data-search placeholder="Name, ID or collection"></label>
+<div data-results class="author-results"></div>
+<h2>Export preview</h2>
+<p>Repository path: <code data-path></code></p>
+<div data-validation role="status"></div>
+<label>Generated Markdown and YAML<textarea data-output rows="16" readonly></textarea></label>
+<div class="generator-actions"><button type="button" data-copy>Copy Markdown</button><button type="button" data-download>Download file</button><button type="button" data-clear>Clear current draft</button></div>
+<p data-status role="status"></p>
+</div>
+<noscript>The workshop requires JavaScript. Use the repository README for manual authoring.</noscript>
+</section>
+<script src="{{ '/assets/js/author-core.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/author.js' | relative_url }}" defer></script>
