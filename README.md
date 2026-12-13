@@ -143,7 +143,7 @@ Create a document in `_adventures/`. Its default layout is `adventure`.
 | `tier` | Integer | Optional |
 | `party_size` | Integer or descriptive string | Optional |
 | `duration` | String | Optional |
-| `overview` | Multiline Markdown string | Recommended; player-facing |
+| `overview` | Multiline Markdown string | Recommended; introductory synopsis |
 | `image`, `image_alt` | Strings | Optional |
 
 ```markdown
@@ -178,7 +178,26 @@ Explain the situation to the GM.
 Describe the possible outcomes.
 ```
 
-The title, summary, artwork, metadata and overview are outside the GM panel. The entire Markdown body is inside a native, closed-by-default **GM Content — Contains Spoilers** panel. These warnings are not access control: all published content remains public, including canonical entries.
+The entire adventure body is visible by default. This is a GM-first website, not a player handout. Keep scene instructions, encounters, stat blocks, tactics, objectives, and routine GM notes openly accessible.
+
+### Selective spoiler panels
+
+Use a collapsed panel sparingly for information that should remain undiscovered until the heroes learn it: concealed identities, hidden motives, secret discoveries, unexpected revelations, and similar material. Do not hide entire adventures or routine encounter instructions.
+
+```liquid
+{% include spoiler-start.html title="The true identity of the patron" %}
+
+The patron is secretly a rival captain.
+
+- Markdown lists, emphasis, and other ordinary Markdown are supported.
+- The title should not itself reveal the secret.
+
+{% include spoiler-end.html %}
+```
+
+Place the paired includes on their own lines with blank lines around them. The title is optional and defaults to "GM Secret". Panels are closed by default, work without JavaScript, and can be used in ordinary collection pages as well as adventures. Avoid nesting panels. Do not rely on embedded entry bodies to evaluate nested Liquid includes.
+
+These panels are spoiler warnings, not access control. All published content remains public, including canonical entries. Keep revealed truths out of summaries and panel titles if they should not be immediately visible.
 
 ## Adversaries
 
@@ -323,7 +342,7 @@ Encounter documents are not independently published. Their trackers appear where
 
 ## Running encounters
 
-- Expand the GM panel and find the encounter.
+- Find the encounter directly in the adventure body; routine GM material is visible by default.
 - Expand a group's stat-block reference when needed.
 - Mark or unmark HP and Stress with the resource slots or plus/minus buttons. Values represent marked resources, not remaining resources.
 - Record conditions, effects and other reminders in the individual enemy notes.
@@ -393,4 +412,4 @@ GitHub Pages should use **Settings → Pages → Source → GitHub Actions**. Pu
 | Encounter shows old roster | Reset saved encounter after editing its definition |
 | Changes not on live site | Check the latest deployment's commit and conclusion |
 
-All published material is public. GM spoiler panels prevent accidental reading, not deliberate access.
+All published material is public. Selective GM spoiler panels prevent accidental reading, not deliberate access.

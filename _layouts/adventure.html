@@ -9,10 +9,4 @@ layout: default
 </dl>
 {% endif %}
 {% if page.overview %}<section class="adventure-overview"><h2>Adventure Overview</h2>{{ page.overview | markdownify }}</section>{% endif %}
-{% assign gm_body = content | strip %}
-{% if gm_body != empty %}
-<details class="gm-content">
-  <summary><strong>GM Content — Contains Spoilers</strong><span>Adventure details, encounters, and secrets. Expand to read.</span></summary>
-  <div class="gm-body">{{ content }}</div>
-</details>
-{% endif %}
+{{ content }}

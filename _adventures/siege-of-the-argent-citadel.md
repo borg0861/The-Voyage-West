@@ -12,11 +12,17 @@ overview: |
 
 ## Adventure background
 
+Two rival peoples face the loss of their customary food supply. The last known provisions lie inside the Argent Citadel. The heroes must decide how to approach the fortress and its competing claimants.
+
+{% include spoiler-start.html title="The true nature of the realm" %}
+
 The realm is a household seen from a radically diminished perspective. Its human inhabitants have gone on vacation, leaving the house unusually clean. The normal supply of discarded scraps and crumbs is nearly exhausted.
 
 The Kethari and Vessari are fantastical abstractions of ants and flies, respectively. Present them as sophisticated alien peoples rather than recognizable oversized pests. The Argent Citadel is an old toaster; the remaining crumbs in its tray are the last known source of new sustenance.
 
 The Lord of Potential is a personification of electricity, not fire. The citadel's energized interior is dangerous, particularly where conductive equipment or exposed metallic surfaces are involved. Treat these as fictional environmental hazards, not as a puzzle requiring real-world electrical procedures.
+
+{% include spoiler-end.html %}
 
 ## The inhabitants
 
