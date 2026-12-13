@@ -56,3 +56,49 @@ The entry displays its title, optional artwork, summary, Markdown body, and a li
 ```
 
 Use `characters` for NPCs. The ID is explicit and independent of title changes. Missing or duplicate IDs produce a visible unresolved-entry warning. Keep reusable bodies self-contained Markdown; nested Liquid includes are not supported. Do not put sensitive information in shared entries: their canonical pages are public. Adventure bodies are intentionally not embeddable.
+
+## Stat blocks and encounters
+
+Adversaries and environments are Markdown collections with structured YAML. Use `entry.html` with either collection for a static reference, or the following to render a playable encounter inside an adventure:
+
+```liquid
+{% include encounter.html id="example-encounter" %}
+```
+
+Adversary YAML example (illustrative, not balanced):
+
+```yaml
+---
+title: Example adversary
+entry_id: example-enemy
+tier: 1
+role: Standard
+difficulty: 12
+thresholds: [5, 10]
+hp: 4
+stress: 2
+attack: "+1"
+standard_attack: "Strike — Melee — 1d6+2 physical"
+motives: Guard the passage
+experiences: ["Guard +2"]
+features:
+  - name: Example feature
+    type: Action
+    text: Describe the effect here.
+---
+```
+
+Environment entries use tier, role, difficulty, impulses and features; omit adversary-only fields. Create encounter files in `_encounters/`:
+
+```yaml
+---
+title: Example encounter
+entry_id: example-encounter
+adversaries:
+  - id: example-enemy
+    count: 3
+environments: []
+---
+```
+
+Use a unique encounter ID for each encounter on a page. Each enemy has independent marked HP, marked Stress, and notes. The tracker supports adding, removing/restoring, resetting and browser-local persistence. Fear is a manual encounter-local counter, not a synchronized campaign-wide pool. No damage calculation is automatic. Clearing browser storage loses tracker state. Stat blocks are public; GM spoiler panels do not restrict access.

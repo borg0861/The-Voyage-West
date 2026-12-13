@@ -1,0 +1,16 @@
+{% assign stat = include.stat %}
+<div class="statblock">
+  <p class="stat-kind">Tier {{ stat.tier | escape }} · {{ stat.role | escape }}</p>
+  {% if stat.motives %}<p><strong>Motives &amp; Tactics:</strong> {{ stat.motives | escape }}</p>{% endif %}
+  <dl class="stat-grid">
+    {% if stat.difficulty %}<div><dt>Difficulty</dt><dd>{{ stat.difficulty }}</dd></div>{% endif %}
+    {% if stat.thresholds %}<div><dt>Thresholds</dt><dd>{{ stat.thresholds | join: " / " }}</dd></div>{% endif %}
+    {% if stat.hp %}<div><dt>HP</dt><dd>{{ stat.hp }}</dd></div>{% endif %}
+    {% if stat.stress %}<div><dt>Stress</dt><dd>{{ stat.stress }}</dd></div>{% endif %}
+    {% if stat.attack %}<div><dt>ATK</dt><dd>{{ stat.attack | escape }}</dd></div>{% endif %}
+  </dl>
+  {% if stat.standard_attack %}<p><strong>Standard Attack:</strong> {{ stat.standard_attack | escape }}</p>{% endif %}
+  {% if stat.experiences %}<p><strong>Experiences:</strong> {{ stat.experiences | join: ", " | escape }}</p>{% endif %}
+  {% if stat.impulses %}<p><strong>Impulses:</strong> {{ stat.impulses | join: ", " | escape }}</p>{% endif %}
+  {% if stat.features %}<div class="stat-features"><h4>Features</h4>{% for feature in stat.features %}<div><strong>{{ feature.name | escape }} — {{ feature.type | escape }}</strong>{{ feature.text | markdownify }}</div>{% endfor %}</div>{% endif %}
+</div>

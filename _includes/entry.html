@@ -1,5 +1,5 @@
 {%- assign entry_collection = include.collection -%}
-{%- assign allowed_collections = "characters,locations,campaign,rules" | split: "," -%}
+{%- assign allowed_collections = "characters,locations,campaign,rules,adversaries,environments" | split: "," -%}
 {%- assign entry_matches = site[entry_collection] | where: "entry_id", include.id -%}
 {%- assign embedded_entry = entry_matches | first -%}
 {% if allowed_collections contains entry_collection and include.id and entry_matches.size == 1 %}
@@ -9,7 +9,7 @@
     <div><span class="embedded-entry-kind">{{ entry_collection | capitalize }}</span><h3><a href="{{ embedded_entry.url | relative_url }}">{{ embedded_entry.title | escape }}</a></h3>{% if embedded_entry.summary %}<p>{{ embedded_entry.summary | escape }}</p>{% endif %}</div>
   </header>
   {% unless include.mode == "summary" %}
-  <div class="embedded-entry-body">{{ embedded_entry.content | markdownify }}</div>
+  <div class="embedded-entry-body">{% if entry_collection == "adversaries" or entry_collection == "environments" %}{% include statblock.html stat=embedded_entry %}{% endif %}{{ embedded_entry.content | markdownify }}</div>
   {% endunless %}
   <footer class="embedded-entry-footer"><a href="{{ embedded_entry.url | relative_url }}">View full entry <span aria-hidden="true">→</span></a></footer>
 </aside>

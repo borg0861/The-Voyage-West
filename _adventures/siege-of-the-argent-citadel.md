@@ -66,6 +66,12 @@ The rival peoples' desperation threatens to turn competition into open confronta
 
 Use the immense scale of the structure, unstable footing, narrow passages, and electrical manifestations to create a dangerous fantasy environment. The heroes' objective is obtaining the provisions, not rescuing prisoners.
 
+### Encounter tracker — provisional playtest
+
+The following statistics are illustrative, untested placeholders for evaluating the tracker, not finalized adventure balance.
+
+{% include encounter.html id="argent-citadel-playtest" %}
+
 ### Resolution and rewards
 
 Let the heroes determine how to distribute recovered provisions and how to deal with the rival peoples. Their choices can earn gratitude, establish new relationships, or leave grievances unresolved. Specific treasure and mechanical rewards remain to be finalized.

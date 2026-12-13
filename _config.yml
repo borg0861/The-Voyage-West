@@ -23,6 +23,14 @@ collections:
   rules:
     output: true
     permalink: /rules/:path/
+  adversaries:
+    output: true
+    permalink: /adversaries/:path/
+  environments:
+    output: true
+    permalink: /environments/:path/
+  encounters:
+    output: false
 defaults:
   - scope:
       path: ""
@@ -33,6 +41,16 @@ defaults:
       type: adventures
     values:
       layout: adventure
+  - scope:
+      path: ""
+      type: adversaries
+    values:
+      layout: statblock
+  - scope:
+      path: ""
+      type: environments
+    values:
+      layout: statblock
 exclude:
   - README.md
   - Gemfile
