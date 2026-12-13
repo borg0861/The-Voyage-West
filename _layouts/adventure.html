@@ -11,5 +11,5 @@ layout: default
 {% if page.overview %}<section class="adventure-overview"><h2>Adventure Overview</h2>{{ page.overview | markdownify }}</section>{% endif %}
 <div class="adventure-reader">
 <aside class="adventure-outline" data-outline hidden><details open><summary>On this adventure</summary><div data-outline-links></div></details></aside>
-<article class="adventure-body" data-adventure-body>{{ content }}</article>
+<article class="adventure-body" data-adventure-body>{{ content }}{% if page.entry_id %}<section class="adventure-library"><h2>Adventure reference material</h2>{% assign kinds = "characters,locations,items,adversaries,environments,encounters" | split: "," %}{% for kind in kinds %}{% assign related = site[kind] | where_exp: "doc", "doc.adventure_ids contains page.entry_id" %}{% if related.size > 0 %}<h3>{{ kind | capitalize }}</h3><ul>{% for doc in related %}<li><a href="{{ doc.url | relative_url }}{% if kind == 'encounters' %}?source={{ page.url | url_encode }}{% endif %}"{% if kind == 'encounters' %} target="_blank" rel="noopener"{% endif %}>{{ doc.title | escape }}</a></li>{% endfor %}</ul>{% endif %}{% endfor %}</section>{% endif %}</article>
 </div>

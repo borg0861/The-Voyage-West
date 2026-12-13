@@ -22,22 +22,4 @@ hide_title: true
     {% endfor %}
   </aside>
 </section>
-<section class="atlas home-resources">
-  <div class="section-heading"><div><p class="eyebrow">The campaign atlas</p><h2>Campaign Resources</h2></div></div>
-  <div class="atlas-grid">
-    {% for section in site.data.sections %}
-      {% assign section_url = section.key | prepend: '/' | append: '/' %}
-      {% assign section_art = site.static_files | where: "path", section.image | first %}
-      <a class="atlas-card" href="{{ section_url | relative_url }}">
-        <img class="card-art" src="{{ section_art.path | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy" width="720" height="960">
-        <div class="card-copy"><h3>{{ section.title | escape }}</h3><p>{{ section.description | escape }}</p><span class="atlas-arrow" aria-hidden="true">→</span></div>
-      </a>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="home-tools">
-  <div class="section-heading"><div><p class="eyebrow">Behind the screen</p><h2>GM Tools</h2></div></div>
-  <div class="tool-card-grid">{% assign prep_tools = site.data.gm_tools | where: "group", "prepare" %}{% for tool in prep_tools %}{% include tool-card.html tool=tool %}{% endfor %}</div>
-  <div class="section-actions"><a class="action-link secondary" href="{{ '/gm/' | relative_url }}">Explore all GM tools <span aria-hidden="true">→</span></a></div>
-</section>
+<section class="home-resources atlas"><div class="section-heading"><h2>Explore the campaign</h2></div><div class="atlas-grid">{% assign main_sections = "campaign,adventures" | split: "," %}{% for key in main_sections %}{% assign section = site.data.sections | where: "key", key | first %}<a class="atlas-card" href="{{ section.key | prepend: '/' | append: '/' | relative_url }}"><img class="card-art" src="{{ section.image | relative_url }}" alt="" loading="lazy"><div class="card-copy"><h3>{% if key == 'campaign' %}Campaign Frame{% else %}Adventures{% endif %}</h3><p>{{ section.description | escape }}</p><span class="atlas-arrow" aria-hidden="true">→</span></div></a>{% endfor %}</div></section><section class="home-tools"><p class="eyebrow">For the GM</p><p>Prepare content and run encounters with the optional <a href="{{ '/gm/' | relative_url }}">GM tools</a>.</p></section>

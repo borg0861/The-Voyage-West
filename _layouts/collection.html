@@ -2,7 +2,7 @@
 layout: default
 ---
 {{ content }}
-{% if page.collection_key == 'adventures' %}<section class="collection-tools" aria-label="Adventure preparation"><p class="eyebrow">Adventure preparation</p><div class="tool-card-grid">{% assign prep_tools = site.data.gm_tools | where: "group", "prepare" %}{% for tool in prep_tools %}{% include tool-card.html tool=tool %}{% endfor %}</div></section>{% endif %}
+
 {% assign documents = site[page.collection_key] | sort_natural: 'title' %}
 {% assign section_info = site.data.sections | where: "key", page.collection_key | first %}
 {% assign section_art = site.static_files | where: "path", section_info.image | first %}
@@ -10,9 +10,10 @@ layout: default
 {% if page.collection_key == "adventures" %}<h2 class="collection-list-title">Prepared Adventures</h2>{% endif %}
 <ul class="document-list">
 {% for document in documents %}
-<li><a class="document-link" href="{{ document.url | relative_url }}"><img class="card-art" src="{{ document.image | default: section_art.path | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy"><span class="card-copy"><span class="doc-title">{{ document.title | escape }}</span>{% if document.summary %}<p>{{ document.summary | escape }}</p>{% endif %}<span class="document-arrow" aria-hidden="true">→</span></span></a></li>
+<li><a class="document-link" href="{{ document.url | relative_url }}"><img class="card-art" src="{{ document.image | default: section_art.path | default: '/assets/images/sea-chart.svg' | relative_url }}" alt="" loading="lazy"><span class="card-copy"><span class="doc-title">{{ document.title | escape }}</span>{% if document.summary %}<p>{{ document.summary | escape }}</p>{% endif %}{% if document.adventure_ids %}<span class="document-association">{% for aid in document.adventure_ids %}{% assign a = site.adventures | where: "entry_id", aid | first %}{% if a %}{{ a.title | escape }}{% unless forloop.last %} · {% endunless %}{% endif %}{% endfor %}</span>{% endif %}<span class="document-arrow" aria-hidden="true">→</span></span></a></li>
 {% endfor %}
 </ul>
 {% else %}
 <p>No entries yet.</p>
 {% endif %}
+{% if page.collection_key == 'adventures' %}<section class="adventure-library"><h2>Adventure reference library</h2><div class="reference-library-links">{% assign keys = "characters,locations,items,adversaries,environments" | split: "," %}{% for key in keys %}<a class="reference-link" href="{{ key | prepend: '/' | append: '/' | relative_url }}">{{ key | capitalize }}</a>{% endfor %}</div></section>{% endif %}

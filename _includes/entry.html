@@ -1,5 +1,5 @@
 {%- assign entry_collection = include.collection -%}
-{%- assign allowed_collections = "characters,locations,campaign,rules,adversaries,environments" | split: "," -%}
+{%- assign allowed_collections = "characters,locations,campaign,rules,adversaries,environments,items" | split: "," -%}
 {%- assign entry_matches = site[entry_collection] | where: "entry_id", include.id -%}
 {%- assign embedded_entry = entry_matches | first -%}
 {% if allowed_collections contains entry_collection and include.id and entry_matches.size == 1 %}

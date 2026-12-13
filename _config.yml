@@ -17,9 +17,9 @@ collections:
   adventures:
     output: true
     permalink: /adventures/:path/
-  sessions:
+  items:
     output: true
-    permalink: /sessions/:path/
+    permalink: /items/:path/
   rules:
     output: true
     permalink: /rules/:path/
@@ -30,7 +30,8 @@ collections:
     output: true
     permalink: /environments/:path/
   encounters:
-    output: false
+    output: true
+    permalink: /encounters/:path/
 defaults:
   - scope:
       path: ""
@@ -51,7 +52,13 @@ defaults:
       type: environments
     values:
       layout: statblock
+  - scope:
+      path: ""
+      type: encounters
+    values:
+      layout: encounter
 exclude:
+  - sessions
   - README.md
   - Gemfile
   - Gemfile.lock

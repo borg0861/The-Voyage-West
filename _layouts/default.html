@@ -11,12 +11,12 @@
 <script src="{{ '/assets/js/encounter-rules.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/encounters.js' | relative_url }}" defer></script>
 </head>
-<body class="{% if page.url == '/' %}home{% else %}interior{% endif %}{% if page.collection == 'adventures' %} adventure-page{% endif %}{% if page.url contains '/workshop/' or page.url contains '/generator/' or page.url contains '/gm/' %} tool-page{% endif %}">
+<body class="{% if page.url == '/' %}home{% else %}interior{% endif %}{% if page.collection == 'adventures' %} adventure-page{% endif %}{% if page.url contains '/workshop/' or page.url contains '/generator/' or page.url contains '/gm/' or page.url contains '/encounters/' %} tool-page{% endif %}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><div class="header-inner">
 <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/compass.svg' | relative_url }}" alt="" width="42" height="42"><span>A Voyage West<small>A Daggerheart campaign</small></span></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
-<nav id="site-nav" aria-label="Main navigation">{% for section in site.data.sections %}{% assign section_url = section.key | prepend: '/' | append: '/' %}{% assign current_section = page.url | split: '/' | slice: 1 | first %}<a href="{{ section_url | relative_url }}"{% if page.url == section_url %} aria-current="page"{% elsif current_section == section.key %} class="active"{% endif %}>{{ section.title | escape }}</a>{% endfor %}<a class="nav-tools{% if page.url contains '/gm/' or page.url contains '/workshop/' or page.url contains '/generator/' or page.url contains '/adversaries/' or page.url contains '/environments/' %} active{% endif %}" href="{{ '/gm/' | relative_url }}">GM Tools</a></nav>
+<nav id="site-nav" aria-label="Main navigation"><a href="{{ '/campaign/' | relative_url }}"{% if page.url contains '/campaign/' %} class="active"{% endif %}>Campaign Frame</a><a href="{{ '/adventures/' | relative_url }}"{% if page.url contains '/adventures/' or page.adventure_ids %} class="active"{% endif %}>Adventures</a><a href="{{ '/gm/' | relative_url }}">GM Tools</a></nav>
 <button class="theme-toggle" type="button" hidden aria-label="Switch color theme">Theme</button>
 </div></header>
 <main id="main">
@@ -27,6 +27,7 @@
 <div class="page-heading"><h1>{{ page.title | escape }}</h1>{% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% elsif section_info %}<p class="lead">{{ section_info.description | escape }}</p>{% endif %}</div>
 {% if section_info and section_art %}</div>{% endif %}
 {% endunless %}
+{% if page.adventure_ids %}{% include adventure-associations.html entry=page %}{% endif %}
 {% if page.image %}<img class="page-art" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}">{% endif %}
 {{ content }}
 </main>

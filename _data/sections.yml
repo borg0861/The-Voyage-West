@@ -14,10 +14,10 @@
   title: Adventures
   image: /assets/images/sections/adventures.webp
   description: Expeditions, encounters, and discoveries across the Western Ocean.
-- key: sessions
-  title: Session Logs
-  image: /assets/images/sections/sessions.webp
-  description: The crew's travels, discoveries, and exploits as recorded during play.
+- key: items
+  title: Items
+  image: /assets/images/sections/rules.webp
+  description: Treasures, artifacts and curious discoveries.
 - key: rules
   title: Rules
   image: /assets/images/sections/rules.webp

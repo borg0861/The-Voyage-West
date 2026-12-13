@@ -1,0 +1,26 @@
+{% assign encounter_matches = site.encounters | where: "entry_id", include.id %}
+{% assign encounter = encounter_matches | first %}
+{% if encounter_matches.size == 1 %}
+<section class="encounter-tracker" data-encounter="{{ encounter.entry_id | escape }}" data-page="{{ page.url | escape }}" data-party-size="{{ encounter.party_size | default: page.party_size }}">
+  <h3>{{ encounter.title | escape }}</h3>
+  {{ encounter.content | markdownify }}
+  <div class="tracker-toolbar" hidden><div class="fear-control"><label>Campaign Fear <input data-fear type="number" min="0" max="12" value="0"></label><button type="button" data-fear-down aria-label="Decrease Fear">−</button><button type="button" data-fear-up aria-label="Increase Fear">+</button></div><button type="button" data-compact aria-pressed="false">Compact view</button><details class="tracker-settings"><summary>Manage encounter</summary><div><button type="button" data-reset>Reset encounter</button><button type="button" data-export>Export encounter</button><label>Import encounter <input data-import type="file" accept=".json,application/json"></label></div></details><span data-save-status role="status"></span></div>
+  <p data-budget></p>
+  <details class="console-extra"><summary>Encounter / environment countdowns</summary><div data-counters></div></details>
+  {% for group in encounter.adversaries %}
+    {% assign matches = site.adversaries | where: "entry_id", group.id %}
+    {% assign enemy = matches | first %}
+    {% if matches.size == 1 %}
+    <div class="tracker-group" data-group="{{ forloop.index }}" data-enemy="{{ enemy.entry_id | escape }}" data-name="{{ enemy.title | escape }}" data-hp="{{ enemy.hp }}" data-stress="{{ enemy.stress }}" data-count="{{ group.count | default: 1 }}" data-thresholds="{{ enemy.thresholds | join: ',' }}" data-attack="{{ enemy.attack | escape }}" data-damage="{{ enemy.damage_dice | escape }}" data-points="{{ enemy.battle_points }}" data-difficulty="{{ enemy.difficulty }}">
+      <details class="tracker-reference"><summary>{{ enemy.title | escape }} — stat block</summary>{% include statblock.html stat=enemy %}<a href="{{ enemy.url | relative_url }}">View full entry</a></details>
+      <div class="tracker-instances"></div>
+      <button type="button" data-add hidden>Add {{ enemy.title | escape }}</button>
+    </div>
+    {% else %}<p class="entry-error">Unresolved adversary: {{ group.id | escape }}</p>{% endif %}
+  {% endfor %}
+  {% for env in encounter.environments %}
+    {% include entry.html collection="environments" id=env %}
+  {% endfor %}
+  <noscript><p>Enable JavaScript to track individual adversaries. Stat blocks remain available above.</p></noscript>
+</section>
+{% else %}<p class="entry-error">Unresolved encounter: {{ include.id | escape }}</p>{% endif %}

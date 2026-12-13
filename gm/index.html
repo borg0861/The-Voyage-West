@@ -1,7 +1,7 @@
 ---
 title: GM Tools
-summary: Prepare expeditions, build encounters, and manage campaign material.
+summary: Optional utilities for preparing and running adventures.
 layout: default
 ---
-<section class="tool-section"><div class="section-heading"><div><p class="eyebrow">Preparation</p><h2>Plan your next voyage</h2></div></div><div class="tool-card-grid">{% assign prep_tools = site.data.gm_tools | where: "group", "prepare" %}{% for tool in prep_tools %}{% include tool-card.html tool=tool %}{% endfor %}</div></section>
-<section class="tool-section"><div class="section-heading"><div><p class="eyebrow">Reference</p><h2>Run the campaign</h2></div></div><div class="tool-card-grid">{% assign reference_tools = site.data.gm_tools | where: "group", "reference" %}{% for tool in reference_tools %}{% include tool-card.html tool=tool %}{% endfor %}</div></section>
+<section class="tool-section"><h2>Preparation</h2><div class="tool-card-grid">{% assign prep_tools = site.data.gm_tools | where: "group", "prepare" %}{% for tool in prep_tools %}{% include tool-card.html tool=tool %}{% endfor %}</div></section>
+<section class="tool-section"><h2>At the table</h2><p>Encounter runners open directly from their adventures. <a href="{{ '/adventures/' | relative_url }}">Choose an adventure</a> to begin.</p><p><a href="{{ '/rules/' | relative_url }}">Campaign rules and references</a></p></section>
