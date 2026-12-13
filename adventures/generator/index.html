@@ -9,6 +9,7 @@ layout: default
 <script type="application/json" data-tables>{{ site.data.adventure_generator | jsonify | replace: '<', '\u003c' }}</script>
 <div data-generator-controls hidden>
 <div class="generator-actions"><button type="button" data-generate>Roll unlocked tables</button><button type="button" data-unlock>Unlock all</button></div>
+<div class="generator-grid">
 {% for table in site.data.adventure_generator %}
 <section class="generator-card" data-table="{{ table.key }}">
 <header><h2>{{ table.label }} <small>d{{ table.entries.size }}</small></h2><span data-roll></span></header>
@@ -17,6 +18,7 @@ layout: default
 <label class="generator-select">Choose a result<select data-pick>{% for item in table.entries %}<option value="{{ forloop.index0 }}">{{ forloop.index }}. {{ item | escape }}</option>{% endfor %}</select></label>
 </section>
 {% endfor %}
+</div>
 <label class="generator-select">Development notes<textarea data-notes rows="5" placeholder="How do these results fit together? What do the heroes want?"></textarea></label>
 <h2>Adventure sketch</h2>
 <label class="generator-select">Markdown output<textarea data-output rows="12" readonly></textarea></label>

@@ -14,4 +14,16 @@
   nav.classList.add('enhanced');
   menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); menu.focus(); } });
+  const body=document.querySelector('[data-adventure-body]'),outline=document.querySelector('[data-outline]');
+  if(body&&outline){
+    const list=outline.querySelector('[data-outline-links]'), used=new Set([...document.querySelectorAll('[id]')].map(n=>n.id));
+    let n=0;
+    for(const heading of body.querySelectorAll('h2,h3,.encounter-tracker')){
+      if(heading.closest('.gm-content,.embedded-entry,.tracker-reference,.statblock')||heading.matches('h3')&&heading.closest('.encounter-tracker'))continue;
+      if(!heading.id){let id;do{id='adventure-section-'+(++n);}while(used.has(id));heading.id=id;used.add(id);}
+      const a=document.createElement('a');a.href='#'+heading.id;a.textContent=heading.matches('.encounter-tracker')?(heading.querySelector('h3')?.textContent||'Encounter'):heading.textContent;a.className=heading.matches('h3')?'outline-sub':heading.matches('.encounter-tracker')?'outline-encounter':'';list.append(a);
+    }
+    if(list.children.length)outline.hidden=false;
+    if(matchMedia('(max-width: 1000px)').matches)outline.querySelector('details').open=false;
+  }
 })();

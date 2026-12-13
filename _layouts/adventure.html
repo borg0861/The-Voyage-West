@@ -9,4 +9,7 @@ layout: default
 </dl>
 {% endif %}
 {% if page.overview %}<section class="adventure-overview"><h2>Adventure Overview</h2>{{ page.overview | markdownify }}</section>{% endif %}
-{{ content }}
+<div class="adventure-reader">
+<aside class="adventure-outline" data-outline hidden><details open><summary>On this adventure</summary><div data-outline-links></div></details></aside>
+<article class="adventure-body" data-adventure-body>{{ content }}</article>
+</div>
