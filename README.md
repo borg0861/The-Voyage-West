@@ -425,3 +425,7 @@ Mechanical unit tests: `node --test script/encounter-rules.test.cjs`. GitHub Act
 ### Visual countdown clocks
 
 All manually added countdown and feature-use counters display a circular clock, with one segment per step for maxima from 2 to 24 and a continuous progress ring for other maxima. The center shows the remaining count; segments fill clockwise as the counter decreases. Minus advances, plus rewinds, Reset restores the initial value, and zero is labeled Complete. Existing saved counters automatically receive the new presentation without changing their stored values.
+
+## Adventure generator
+
+The [generator](https://borg0861.github.io/The-Voyage-West/adventures/generator/) is linked from Adventures. Five tables (d12 location, d12 character, d10 problem, d20 twist, d12 structure) live in `_data/adventure_generator.json`. Each object has a unique `key`, display `label`, and ordered string array `entries`; die size follows the array length. Results can be rolled together, individually rerolled, manually selected, or locked. Notes and results persist locally; export copies or downloads a Markdown sketch, not a complete adventure or repository commit. Rewards are chosen separately; there is no hook table. Some missing original table entries were reconstructed provisionally; replace them in the data file when the original wording is available. The reference tables are available without JavaScript.

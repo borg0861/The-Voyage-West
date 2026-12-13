@@ -1,0 +1,98 @@
+[
+  {
+    "key": "location",
+    "label": "Location Type",
+    "entries": [
+      "Tropical island",
+      "Volcanic island",
+      "Dense jungle or swamp",
+      "Rocky island, cliffs, or mountains",
+      "Coral atoll, reef, or lagoon",
+      "Floating island",
+      "Submerged or partially submerged location",
+      "Ancient ruins or abandoned settlement",
+      "Populated island or thriving settlement",
+      "Shipwreck, ship graveyard, or drifting fleet",
+      "An enormous living creature",
+      "A location that defies conventional geography"
+    ]
+  },
+  {
+    "key": "character",
+    "label": "Location Character",
+    "entries": [
+      "Covered in remnants of an ancient civilization",
+      "Inhabited by an unusual intelligent species",
+      "Rich in a rare or valuable resource",
+      "Dominated by an extraordinary natural feature",
+      "Experiencing a strange magical phenomenon",
+      "Home to a dangerous or legendary creature",
+      "Recently discovered by another expedition",
+      "Appears abandoned, but clearly wasn't always",
+      "Built around an inexplicable structure",
+      "Governed by an eccentric institution",
+      "In the midst of a peculiar transformation",
+      "Home to a civilization with an impossible way of life"
+    ]
+  },
+  {
+    "key": "problem",
+    "label": "Problem",
+    "entries": [
+      "Recover something valuable or lost",
+      "Rescue someone in danger",
+      "Hunt a creature or fugitive",
+      "Investigate an unexplained situation",
+      "Survive a dangerous situation",
+      "Negotiate competing demands",
+      "Compete against rivals",
+      "Repair or restore something",
+      "Escape confinement or danger",
+      "Choose between competing outcomes"
+    ]
+  },
+  {
+    "key": "twist",
+    "label": "Twist",
+    "entries": [
+      "Different physical laws",
+      "Everything is vastly larger or smaller than expected",
+      "An absurd law is enforced with deadly seriousness",
+      "A seemingly inanimate object is alive",
+      "The inhabitants misunderstand the heroes' purpose",
+      "A familiar object has an entirely different function",
+      "Time behaves inconsistently",
+      "An ancient machine is still performing an obsolete task",
+      "A ceremonial contest determines matters of life and death",
+      "Two incompatible explanations are both true",
+      "A local superstition is literally correct",
+      "The location moves or changes shape",
+      "A resource is valuable for an unexpected reason",
+      "An apparently harmless custom has catastrophic consequences",
+      "A creature is performing an improbable profession",
+      "A mundane inconvenience has become a civilization-wide crisis",
+      "A rival expedition has made things spectacularly worse",
+      "The inhabitants are preparing for an impossible event",
+      "The obvious villain is actually keeping disaster at bay",
+      "Something utterly bizarre happens; invent a new rule for the world"
+    ]
+  },
+  {
+    "key": "structure",
+    "label": "Adventure Structure",
+    "entries": [
+      "The Expedition — Explore a place and overcome obstacles to reach an objective.",
+      "The Mystery — Discover what is happening and act on the revelations.",
+      "The Race — Reach an objective before a rival or competing force.",
+      "The Escalation — A manageable problem grows progressively worse until the heroes confront its source.",
+      "The Heist — Obtain something from a protected location.",
+      "The Siege — Defend or break through a position under pressure.",
+      "The Gauntlet — Overcome a sequence of increasingly challenging obstacles.",
+      "The Powder Keg — Navigate competing forces on the brink of confrontation.",
+      "The Hunt — Locate and confront a moving or elusive target.",
+      "The Countdown — Achieve an objective before a looming event.",
+      "The Reversal — A discovery changes the meaning of the original objective.",
+      "The Dominoes — Each complication causes another, creating a chain of consequences."
+    ]
+  }
+]
