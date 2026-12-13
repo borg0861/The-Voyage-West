@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: The Pale Monolith
 entry_id: pale-monolith
 summary: An enigmatic landmark of the miniature realm.

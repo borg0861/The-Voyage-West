@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: The Glorious Bounty
 entry_id: glorious-bounty
 summary: A landmark associated with the customary abundance of sustenance.

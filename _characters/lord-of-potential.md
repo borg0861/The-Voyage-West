@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: The Lord of Potential
 entry_id: lord-of-potential
 summary: A mysterious presence dwelling within the Argent Citadel.

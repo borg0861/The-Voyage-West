@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: The Kethari
 entry_id: kethari
 summary: An industrious people whose discipline and organization sustain their civilization.

@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: The Great Plateau
 entry_id: great-plateau
 summary: A broad expanse upon which extraordinary structures stand.

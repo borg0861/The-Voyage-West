@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: Kethrax
 entry_id: kethrax
 summary: A representative of the Kethari.

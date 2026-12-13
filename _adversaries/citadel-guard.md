@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: Citadel Guard (Playtest)
 entry_id: citadel-guard
 summary: Provisional adversary for testing the encounter tracker.

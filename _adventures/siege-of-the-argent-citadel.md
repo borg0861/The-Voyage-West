@@ -1,5 +1,6 @@
 ---
 title: The Siege of the Argent Citadel
+entry_id: siege-of-the-argent-citadel
 summary: Two extraordinary peoples compete for the last known source of sustenance within a dangerous metallic fortress.
 duration: Approximately 2 hours
 overview: |
@@ -72,7 +73,7 @@ The rival peoples' desperation threatens to turn competition into open confronta
 
 Use the immense scale of the structure, unstable footing, narrow passages, and electrical manifestations to create a dangerous fantasy environment. The heroes' objective is obtaining the provisions, not rescuing prisoners.
 
-### Encounter tracker — provisional playtest
+### Encounter — provisional playtest
 
 The following statistics are illustrative, untested placeholders for evaluating the tracker, not finalized adventure balance.
 

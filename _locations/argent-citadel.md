@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: The Argent Citadel
 entry_id: argent-citadel
 summary: A gleaming fortress believed to hold the last remaining provisions.

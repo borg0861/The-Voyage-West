@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: Citadel confrontation — playtest
 entry_id: argent-citadel-playtest
 adversaries:

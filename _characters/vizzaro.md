@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: Vizzaro
 entry_id: vizzaro
 summary: A representative of the Vessari.

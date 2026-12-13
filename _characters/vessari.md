@@ -1,4 +1,5 @@
 ---
+adventure_ids: [siege-of-the-argent-citadel]
 title: The Vessari
 entry_id: vessari
 summary: An aerial people competing for increasingly scarce provisions.
